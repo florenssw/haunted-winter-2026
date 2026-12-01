@@ -295,7 +295,7 @@
         Зимний бал КазГАСА • @haunted.winter.kazgasa
       </div>
 
-      <!-- Official HAUNTED WINTER Logo (Loads Haunted-Winter.png if uploaded, with exact vector emblem fallback) -->
+      <!-- Official HAUNTED WINTER Logo -->
       <div class="flex justify-center my-1">
         <img id="official-hw-logo-img" src="Haunted-Winter.png" alt="HAUNTED WINTER"
           class="mx-auto w-full max-w-[330px] sm:max-w-[440px] h-auto object-contain mix-blend-screen drop-shadow-[0_0_26px_rgba(255,255,255,0.22)]"
@@ -987,7 +987,7 @@
           </div>
         </div>
 
-        <!-- Event Description (Replaces Schedule) -->
+        <!-- Event Description -->
         <div class="p-5 rounded-2xl bg-[#07090E]/90 border border-[#D4AF37]/20 space-y-3.5">
           <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Описание мероприятия • Что вас ждёт</div>
           <p class="text-xs text-[#D6DCE8] leading-relaxed">
@@ -1039,9 +1039,9 @@
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div class="text-[10px] tracking-[0.3em] text-rose-400 uppercase">Оргкомитет Haunted Winter</div>
-          <h2 class="font-editorial text-3xl text-white">Панель организаторов и архив фото</h2>
+          <h2 class="font-editorial text-3xl text-white">Панель организаторов, архив фото и стена тайн</h2>
           <p class="text-xs text-[#8E96A8] mt-1">
-            Все детские новогодние фотографии автоматически сохраняются в базу в папку <code class="text-[#F3E5AB]">childhood-photos/</code> — их можно сразу скачать ниже в один клик.
+            Управляйте анкетами участников, скачивайте детские новогодние фотографии из папки <code class="text-[#F3E5AB]">childhood-photos/</code> и модерируйте сообщения на «Стене тайн».
           </p>
         </div>
         <div class="flex gap-2">
@@ -1054,7 +1054,7 @@
         </div>
       </div>
 
-      <!-- Organizer Sub-Tabs: Moderation Table vs Childhood Photos Archive -->
+      <!-- Organizer Sub-Tabs: Moderation Table vs Childhood Photos Archive vs Whispering Wall -->
       <div class="flex flex-wrap gap-2 border-b border-[#D4AF37]/20 pb-3">
         <button type="button" id="admin-subtab-btn-users" onclick="switchAdminSubTab('users')"
           class="px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/45 transition">
@@ -1064,6 +1064,11 @@
           class="px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider text-[#8E96A8] border border-white/15 hover:border-[#D4AF37]/40 transition flex items-center gap-2">
           <span>Архив детских новогодних фото</span>
           <span id="admin-childhood-count" class="px-2 py-0.5 rounded-full bg-[#7A1626] text-white text-[10px] font-semibold">0</span>
+        </button>
+        <button type="button" id="admin-subtab-btn-whispers" onclick="switchAdminSubTab('whispers')"
+          class="px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider text-[#8E96A8] border border-white/15 hover:border-[#D4AF37]/40 transition flex items-center gap-2">
+          <span>Стена тайн</span>
+          <span id="admin-whispers-count" class="px-2 py-0.5 rounded-full bg-[#7A1626] text-white text-[10px] font-semibold">0</span>
         </button>
       </div>
 
@@ -1122,6 +1127,9 @@
 
         <div id="admin-childhood-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
       </div>
+
+      <!-- Sub-View C: Whispering Wall Moderation -->
+      <div id="admin-view-whispers" class="hidden space-y-3"></div>
     </section>
   </main>
 
@@ -1341,7 +1349,7 @@
       </div>
 
       <p class="text-xs text-[#D6DCE8] leading-relaxed">
-        Ваша анкета автоматически скрыта из системы поиска пар и голосования Зимнего бала «Haunted Winter». Если вы считаете, что блокировка выдана по ошибке, свяжитесь с оргкомитетом или студдеканом вашей школы.
+        Ваша анкета автоматически скрыта из системы поиска пар и голосования Зимнего бала «Haunted Winter». Если вы считаете, что блокировка выдана по ошибке, свяжитесь с оргкомитетом.
       </p>
 
       <div class="space-y-3 pt-1">
@@ -1358,7 +1366,7 @@
 
   <script>
     // =========================================================================
-    // 0. LIVE SUPABASE CONFIGURATION
+    // 0. LIVE SUPABASE CONFIGURATION & CONTACTS
     // =========================================================================
     const SUPABASE_URL = 'https://khuflwqlvjjcoyzzsikf.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_pfunqKXZuMGjkCADkoU0zQ_RomqMkO8';
@@ -1369,6 +1377,9 @@
     const VOTED_KEY = 'hw_2026_voted_couple';
     const ACK_WARNING_KEY = 'hw_2026_ack_warning';
     const MASTER_ADMIN_KEY = 'HAUNTED-WINTER-2026-KAZGASA-BAKSHASARAY-VIP-MASTER-KEY-0812';
+
+    // Единый номер WhatsApp оргкомитета для кнопки на экране блокировки (при необходимости замените на нужный)
+    const ORG_COMMITTEE_WA = '77052196881';
 
     const STUDENT_DEANS = {
       'ШИ': { code: 'ШИ', name: 'Айгерім', phone: '+7 707 208 0325', wa: '77072080325' },
@@ -1523,11 +1534,8 @@
         const reason = extractStatusReason(rawStatus, 'Нарушение правил участников Зимнего бала.');
         document.getElementById('user-ban-reason').textContent = reason;
 
-        const dean = (state.user.institution === 'kazgasa' && STUDENT_DEANS[state.user.school])
-          ? STUDENT_DEANS[state.user.school]
-          : STUDENT_DEANS['ШИ'];
-        const appealMsg = `Здравствуйте, ${dean.name}! Мой аккаунт на сайте Haunted Winter (${state.user.name}) был заблокирован по причине: «${reason}». Хочу уточнить детали.`;
-        document.getElementById('user-ban-appeal-wa').href = buildWhatsAppUrl(dean.wa, appealMsg);
+        const appealMsg = `Здравствуйте! Мой аккаунт на сайте Haunted Winter (${state.user.name}) был заблокирован по причине: «${reason}». Хочу уточнить детали.`;
+        document.getElementById('user-ban-appeal-wa').href = buildWhatsAppUrl(ORG_COMMITTEE_WA, appealMsg);
 
         warnModal.classList.add('hidden');
         warnModal.classList.remove('flex');
@@ -2658,7 +2666,7 @@
     }
 
     // =========================================================================
-    // 11. ORGANIZER MODERATION CONSOLE & CHILDHOOD PHOTOS ARCHIVE
+    // 11. ORGANIZER MODERATION CONSOLE, CHILDHOOD PHOTOS & WHISPERS MODERATION
     // =========================================================================
     function openAdminGateModal() {
       const modal = document.getElementById('admin-gate-modal');
@@ -2693,6 +2701,7 @@
       adminSec.classList.remove('hidden');
       renderAdminTable();
       renderChildhoodArchiveGrid();
+      renderAdminWhispers();
       adminSec.scrollIntoView({ behavior: 'smooth' });
       showToast('Доступ оргкомитета подтверждён');
     }
@@ -2704,22 +2713,61 @@
 
     function switchAdminSubTab(tab) {
       state.adminSubTab = tab;
-      const isUsers = tab === 'users';
-      document.getElementById('admin-view-users').classList.toggle('hidden', !isUsers);
-      document.getElementById('admin-view-childhood').classList.toggle('hidden', isUsers);
+      document.getElementById('admin-view-users').classList.toggle('hidden', tab !== 'users');
+      document.getElementById('admin-view-childhood').classList.toggle('hidden', tab !== 'childhood');
+      document.getElementById('admin-view-whispers').classList.toggle('hidden', tab !== 'whispers');
 
-      const btnUsers = document.getElementById('admin-subtab-btn-users');
-      const btnChild = document.getElementById('admin-subtab-btn-childhood');
+      const activeCls = 'px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/45 transition flex items-center gap-2';
+      const idleCls = 'px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider text-[#8E96A8] border border-white/15 hover:border-[#D4AF37]/40 transition flex items-center gap-2';
 
-      btnUsers.className = isUsers
-        ? 'px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/45 transition'
-        : 'px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider text-[#8E96A8] border border-white/15 hover:border-[#D4AF37]/40 transition';
+      document.getElementById('admin-subtab-btn-users').className = tab === 'users' ? activeCls : idleCls;
+      document.getElementById('admin-subtab-btn-childhood').className = tab === 'childhood' ? activeCls : idleCls;
+      document.getElementById('admin-subtab-btn-whispers').className = tab === 'whispers' ? activeCls : idleCls;
 
-      btnChild.className = !isUsers
-        ? 'px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/45 transition flex items-center gap-2'
-        : 'px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider text-[#8E96A8] border border-white/15 hover:border-[#D4AF37]/40 transition flex items-center gap-2';
+      if (tab === 'childhood') renderChildhoodArchiveGrid();
+      if (tab === 'whispers') renderAdminWhispers();
+    }
 
-      if (!isUsers) renderChildhoodArchiveGrid();
+    function renderAdminWhispers() {
+      const countBadge = document.getElementById('admin-whispers-count');
+      if (countBadge) countBadge.textContent = state.whispers.length;
+
+      if (!state.adminUnlocked) return;
+      const mount = document.getElementById('admin-view-whispers');
+      if (!mount) return;
+
+      if (!state.whispers.length) {
+        mount.innerHTML = '<div class="p-6 rounded-2xl bg-[#07090E] border border-[#D4AF37]/20 text-center text-xs text-[#8E96A8]">На стене тайн пока нет сообщений</div>';
+        return;
+      }
+
+      mount.innerHTML = state.whispers.map(w => `
+        <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-[10px] tracking-wider text-[#D4AF37] uppercase">
+              Кому: ${w.target} • От: ${w.signature} • Откликов: ${w.echoCount}
+            </div>
+            <div class="text-sm text-white">«${w.text}»</div>
+          </div>
+          <button type="button" onclick="adminDeleteWhisper('${w.id}')"
+            class="px-4 py-2 rounded-xl bg-rose-600/25 border border-rose-500/45 text-rose-200 text-xs hover:bg-rose-600/40 transition shrink-0">
+            Удалить
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function adminDeleteWhisper(whisperId) {
+      try {
+        const { error } = await sb.from('whispers').delete().eq('id', whisperId);
+        if (error) throw error;
+        await syncAllFromSupabase(true);
+        renderAdminWhispers();
+        showToast('Послание со стены тайн удалено');
+      } catch (err) {
+        console.error('Whisper delete error:', err);
+        showToast('Ошибка удаления: проверьте RLS-политику DELETE для таблицы whispers в Supabase');
+      }
     }
 
     function setChildhoodSchoolFilter(schoolCode) {
@@ -2942,6 +2990,7 @@
 
     function renderAdminTable() {
       renderChildhoodArchiveGrid();
+      renderAdminWhispers();
       if (!state.adminUnlocked) return;
       const tbody = document.getElementById('admin-table-body');
       if (!state.guests.length) {
@@ -3246,7 +3295,7 @@
         switchTab('profile');
       }
 
-      // Real-time sync every 6 seconds so warnings and bans appear immediately on user's screen
+      // Real-time sync every 6 seconds so warnings, bans, and whispers update automatically
       setInterval(() => syncAllFromSupabase(true), 6000);
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) syncAllFromSupabase(true);
