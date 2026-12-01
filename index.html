@@ -71,7 +71,7 @@
 
     /* Glass & Filigree Panels */
     .masquerade-glass {
-      background: linear-gradient(160deg, rgba(16, 20, 30, 0.86) 0%, rgba(9, 11, 16, 0.92) 100%);
+      background: linear-gradient(160deg, rgba(16, 20, 30, 0.88) 0%, rgba(9, 11, 16, 0.94) 100%);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(212, 175, 55, 0.24);
@@ -209,18 +209,6 @@
       filter: sepia(0.24) contrast(1.06) brightness(0.96);
     }
 
-    /* Holographic VIP Card */
-    .vip-pass-card {
-      background:
-        radial-gradient(circle at 18% 15%, rgba(212, 175, 55, 0.22), transparent 48%),
-        radial-gradient(circle at 85% 85%, rgba(122, 22, 38, 0.28), transparent 52%),
-        linear-gradient(145deg, #0d1018 0%, #050608 100%);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 20px;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(243, 229, 171, 0.35);
-      transition: transform 0.16s ease-out;
-    }
-
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -280,7 +268,7 @@
   <header class="relative z-10 min-h-[92vh] flex flex-col justify-between overflow-hidden border-b border-[#D4AF37]/20">
     <!-- Top Festive Garland SVG -->
     <div class="w-full overflow-hidden pointer-events-none select-none">
-      <svg viewBox="0 0 1440 110" class="w-full h-20 sm:h-28 preserve-3d" fill="none">
+      <svg viewBox="0 0 1440 110" class="w-full h-20 sm:h-28" fill="none">
         <path d="M-20,10 Q360,95 720,25 Q1080,95 1460,10" stroke="rgba(212,175,55,0.32)" stroke-width="1.3" />
         <circle cx="140" cy="42" r="4.5" fill="#F3E5AB" class="garland-orb" />
         <circle cx="290" cy="56" r="4" fill="#9E2A3B" class="garland-orb" style="animation-delay:0.6s" />
@@ -383,10 +371,8 @@
             <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.2" />
           </radialGradient>
         </defs>
-        <!-- Pine & Palace Roofline -->
         <path d="M0,130 L0,92 L90,92 L115,65 L140,92 L260,92 L260,68 L470,68 L520,42 L720,24 L920,42 L970,68 L1180,68 L1180,92 L1300,92 L1325,65 L1350,92 L1440,92 L1440,130 Z"
           fill="url(#palaceBody)" stroke="rgba(212,175,55,0.28)" stroke-width="1" />
-        <!-- Illuminated Arched Palace Windows -->
         <g fill="url(#windowGlow)">
           <rect x="310" y="84" width="14" height="26" rx="7" />
           <rect x="355" y="84" width="14" height="26" rx="7" />
@@ -409,6 +395,20 @@
        MAIN INTERACTIVE WORKSPACE
   ======================================================================== -->
   <main id="workspace-anchor" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- Active Warning Banner (If user acknowledged warning but hasn't cleared it yet) -->
+    <div id="persistent-warning-strip" class="hidden p-4 rounded-2xl bg-[#7A1626]/30 border border-rose-400/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <span class="text-rose-300 text-lg leading-none mt-0.5">⚠</span>
+        <div>
+          <div class="text-[10px] tracking-[0.22em] text-rose-300 uppercase font-semibold">Предупреждение оргкомитета</div>
+          <div id="persistent-warning-text" class="text-xs text-[#F3E5AB] mt-0.5"></div>
+        </div>
+      </div>
+      <button type="button" onclick="switchTab('profile')" class="px-4 py-2 text-[10px] btn-royal-gold shrink-0">
+        Редактировать анкету
+      </button>
+    </div>
 
     <!-- Sticky Navigation Bar -->
     <nav class="sticky top-3 z-30 masquerade-glass p-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
@@ -435,9 +435,9 @@
           class="nav-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition">
           Стена тайн & Коронация
         </button>
-        <button type="button" data-tab="ticket" onclick="switchTab('ticket')"
+        <button type="button" data-tab="stats" onclick="switchTab('stats')"
           class="nav-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition">
-          VIP-билет & Статистика
+          Пульс и статистика
         </button>
       </div>
 
@@ -594,7 +594,7 @@
             <div>
               <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">О себе и настроении на бал *</label>
               <textarea id="f-bio" rows="3" required oninput="updateLiveProfilePreview()"
-                placeholder="Расскажите коротко о себе, своём образе на вечер или кого хотите пригласить на первый вальс..."
+                placeholder="Расскажите коротко о себе, своём викторианском образе или кого хотите пригласить на первый вальс..."
                 class="w-full px-4 py-3 text-sm luxury-input resize-none"></textarea>
             </div>
 
@@ -604,7 +604,7 @@
               <div id="form-tag-chips" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <!-- Photos: 1st Primary (Current), 2nd Secondary (Childhood) -->
+            <!-- Photos: 1st Primary (Current), 2nd Secondary (Childhood New Year Photo) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div class="p-4 rounded-2xl bg-[#07090E]/90 border border-[#D4AF37]/30">
                 <div class="flex items-center justify-between mb-2">
@@ -626,23 +626,23 @@
 
               <div class="p-4 rounded-2xl bg-[#07090E]/90 border border-[#D4AF37]/20">
                 <div class="flex items-center justify-between mb-2">
-                  <span class="text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase font-semibold">2. Детское фото</span>
+                  <span class="text-[10px] tracking-[0.18em] text-[#D4AF37] uppercase font-semibold">2. Детское новогоднее фото</span>
                   <span class="text-[9px] text-[#8E96A8] uppercase">Второй слайд</span>
                 </div>
                 <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#0E111A] border border-dashed border-[#D4AF37]/25 flex items-center justify-center mb-3">
-                  <img id="preview-child-img" src="" alt="Детское фото" class="hidden w-full h-full object-cover childhood-sepia" />
+                  <img id="preview-child-img" src="" alt="Детское новогоднее фото" class="hidden w-full h-full object-cover childhood-sepia" />
                   <div id="preview-child-placeholder" class="text-center px-4">
                     <div class="text-2xl text-[#D4AF37]/70 mb-1">✦</div>
-                    <div class="text-[11px] text-[#8E96A8]">Архивный детский кадр для Stories-карточки</div>
+                    <div class="text-[11px] text-[#8E96A8]">Архивное детское новогоднее фото для Stories-карточки</div>
                   </div>
                 </div>
                 <div class="flex gap-2">
-                  <label class="flex-1 py-2.5 text-center text-[11px] btn-royal-outline cursor-pointer">
-                    Загрузить детское
+                  <label class="flex-1 py-2.5 text-center text-[10px] btn-royal-outline cursor-pointer">
+                    Загрузить детское новогоднее фото
                     <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'child')" class="hidden" />
                   </label>
                   <button type="button" id="clear-child-btn" onclick="clearChildPhoto()"
-                    class="hidden px-3 py-2.5 rounded-xl border border-red-500/30 text-red-300 text-xs" title="Удалить детское фото">
+                    class="hidden px-3 py-2.5 rounded-xl border border-red-500/30 text-red-300 text-xs" title="Удалить фото">
                     ✕
                   </button>
                 </div>
@@ -867,80 +867,43 @@
     </section>
 
     <!-- =====================================================================
-         TAB 6: 3D VIP GUEST PASS & LIVE ANALYTICS
+         TAB 6: LIVE EVENT ANALYTICS ONLY (NO VIP TICKET SECTION)
     ====================================================================== -->
-    <section id="section-ticket" class="tab-section hidden fade-in-up space-y-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- 3D Holographic VIP Pass -->
-        <div class="lg:col-span-5">
-          <div id="vip-pass-card" class="vip-pass-card filigree-corners p-7 space-y-6 select-none">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">VIP Invitation Pass</span>
-              <span class="font-crest text-xs text-[#F3E5AB]">№ <span id="vip-pass-number">2026-000</span></span>
-            </div>
+    <section id="section-stats" class="tab-section hidden fade-in-up">
+      <div class="masquerade-glass filigree-corners p-6 sm:p-8 space-y-6">
+        <div>
+          <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Аналитика в реальном времени</div>
+          <h3 class="font-editorial text-3xl text-white mt-1">Пульс Зимнего бала 2026</h3>
+        </div>
 
-            <div>
-              <div class="font-crest text-2xl sm:text-3xl foil-title font-bold tracking-wider">HAUNTED WINTER</div>
-              <div class="text-[11px] tracking-[0.22em] text-[#8E96A8] uppercase mt-1">
-                Зимний бал КазГАСА • Алматы
-              </div>
-            </div>
-
-            <div class="py-4 border-y border-[#D4AF37]/25 space-y-2">
-              <div class="text-[10px] tracking-[0.22em] text-[#8E96A8] uppercase">Владелец приглашения</div>
-              <div id="vip-pass-name" class="font-editorial text-2xl text-white">Гость бала (заполните анкету)</div>
-              <div id="vip-pass-school" class="text-xs text-[#D4AF37]">КазГАСА • Дворец «Бақшасарай»</div>
-            </div>
-
-            <div class="flex items-center justify-between text-[11px] text-[#E8ECF2]">
-              <div>
-                <div class="text-[9px] text-[#8E96A8] uppercase">Дата и время</div>
-                <div>08.12.2026 • 17:00</div>
-              </div>
-              <div class="text-right">
-                <div class="text-[9px] text-[#8E96A8] uppercase">Локация</div>
-                <div>Тимирязева, 42</div>
-              </div>
-            </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
+            <div id="stat-total-guests" class="font-crest text-2xl sm:text-3xl text-[#F3E5AB] font-bold">0</div>
+            <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Всего гостей</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
+            <div id="stat-kazgasa-guests" class="font-crest text-2xl sm:text-3xl text-[#D4AF37] font-bold">0</div>
+            <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Из КазГАСА</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
+            <div id="stat-external-guests" class="font-crest text-2xl sm:text-3xl text-[#E8ECF2] font-bold">0</div>
+            <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Другие вузы</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
+            <div id="stat-total-pairs" class="font-crest text-2xl sm:text-3xl text-rose-400 font-bold">0</div>
+            <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Создано пар</div>
           </div>
         </div>
 
-        <!-- Live Event Statistics -->
-        <div class="lg:col-span-7 masquerade-glass p-6 sm:p-8 space-y-6">
-          <div>
-            <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Аналитика в реальном времени</div>
-            <h3 class="font-editorial text-3xl text-white mt-1">Пульс Зимнего бала 2026</h3>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
-              <div id="stat-total-guests" class="font-crest text-2xl sm:text-3xl text-[#F3E5AB] font-bold">0</div>
-              <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Всего гостей</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
-              <div id="stat-kazgasa-guests" class="font-crest text-2xl sm:text-3xl text-[#D4AF37] font-bold">0</div>
-              <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Из КазГАСА</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
-              <div id="stat-external-guests" class="font-crest text-2xl sm:text-3xl text-[#E8ECF2] font-bold">0</div>
-              <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Другие вузы</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
-              <div id="stat-total-pairs" class="font-crest text-2xl sm:text-3xl text-rose-400 font-bold">0</div>
-              <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Создано пар</div>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Активность школ КазГАСА</div>
-            <div id="school-bars-mount" class="space-y-2.5"></div>
-          </div>
+        <div class="space-y-3">
+          <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Активность школ КазГАСА</div>
+          <div id="school-bars-mount" class="space-y-2.5"></div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         DRESS CODE, EVENING PROGRAM & OFFICIAL STUDENT DEANS
+         VICTORIAN DRESS CODE, EVENING PROGRAM & OFFICIAL STUDENT DEANS
     ====================================================================== -->
     <section class="masquerade-glass filigree-corners p-6 sm:p-10 space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D4AF37]/20 pb-6">
@@ -957,11 +920,11 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Dress Code Palette -->
+        <!-- Victorian Dress Code Palette -->
         <div class="p-5 rounded-2xl bg-[#07090E]/90 border border-[#D4AF37]/20 space-y-4">
-          <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Royal Black-Tie Дресс-код</div>
+          <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Викторианский дресс-код</div>
           <p class="text-xs text-[#8E96A8] leading-relaxed">
-            Вечерние платья в пол, смокинги и классические костюмы в благородной палитре зимней ночи:
+            Аристократичная эстетика викторианской эпохи: корсетные вечерние платья в пол, бархатные сюртуки и фраки, кружевные жабо, винтажные броши и готические аксессуары в палитре зимней ночи:
           </p>
           <div class="grid grid-cols-3 gap-2.5 pt-1">
             <div class="p-3 rounded-xl bg-[#050608] border border-white/15 text-center">
@@ -1012,15 +975,23 @@
     <!-- =====================================================================
          ORGANIZER MODERATION CONSOLE (UNLOCKED ONLY VIA MASTER KEY)
     ====================================================================== -->
-    <section id="section-admin" class="hidden masquerade-glass filigree-corners p-6 sm:p-8 space-y-6 border border-red-500/40">
+    <section id="section-admin" class="hidden masquerade-glass filigree-corners p-6 sm:p-8 space-y-6 border border-rose-500/40">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div class="text-[10px] tracking-[0.3em] text-rose-400 uppercase">Оргкомитет Haunted Winter</div>
           <h2 class="font-editorial text-3xl text-white">Панель модерации участников</h2>
+          <p class="text-xs text-[#8E96A8] mt-1">
+            При выдаче предупреждения или блокировки у участника мгновенно всплывает официальное уведомление на экране.
+          </p>
         </div>
-        <button type="button" onclick="lockAdminConsole()" class="px-4 py-2 text-xs btn-royal-outline">
-          Закрыть консоль
-        </button>
+        <div class="flex gap-2">
+          <button type="button" onclick="manualSyncFromCloud()" class="px-4 py-2 text-xs btn-royal-outline">
+            ↻ Обновить список
+          </button>
+          <button type="button" onclick="lockAdminConsole()" class="px-4 py-2 text-xs btn-royal-outline">
+            Закрыть консоль
+          </button>
+        </div>
       </div>
 
       <div class="overflow-x-auto">
@@ -1030,8 +1001,8 @@
               <th class="py-3 px-3">Гость</th>
               <th class="py-3 px-3">Вуз / Школа</th>
               <th class="py-3 px-3">Контакты</th>
-              <th class="py-3 px-3">Статус</th>
-              <th class="py-3 px-3 text-right">Действия</th>
+              <th class="py-3 px-3">Статус и причина</th>
+              <th class="py-3 px-3 text-right">Действия модератора</th>
             </tr>
           </thead>
           <tbody id="admin-table-body" class="divide-y divide-white/10"></tbody>
@@ -1052,8 +1023,8 @@
       </a>
     </p>
     <div class="pt-2 flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#8E96A8]">
-      <span class="px-3.5 py-1.5 rounded-full bg-[#0B0D12] border border-[#D4AF37]/25 text-[#D6DCE8]">
-        Platform Architecture & Luxury Digital Experience by <span class="text-[#F3E5AB] font-medium">KazGASA Dev & Media Team</span>
+      <span class="px-4 py-1.5 rounded-full bg-[#0B0D12] border border-[#D4AF37]/25 text-[#F3E5AB] font-medium tracking-wide">
+        Platform by KazGASA Stud. Government
       </span>
       <button type="button" onclick="openAdminGateModal()"
         class="px-3.5 py-1.5 rounded-full bg-[#0B0D12] border border-white/10 text-[#687082] hover:text-[#D4AF37] hover:border-[#D4AF37]/30 transition">
@@ -1156,9 +1127,124 @@
     </div>
   </div>
 
+  <!-- =======================================================================
+       MODAL 4: MODERATOR ACTION DIALOG (ISSUE WARNING / BAN WITH REASON)
+  ======================================================================== -->
+  <div id="mod-action-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="masquerade-glass filigree-corners max-w-md w-full p-6 space-y-4 border border-[#D4AF37]/45">
+      <div class="flex items-center justify-between">
+        <span id="mod-action-badge" class="text-[10px] tracking-[0.26em] uppercase font-semibold text-amber-300">
+          Решение оргкомитета
+        </span>
+        <span id="mod-action-target-name" class="text-xs text-[#F3E5AB] font-medium">Гость</span>
+      </div>
+
+      <h3 id="mod-action-title" class="font-editorial text-2xl text-white">Выдать предупреждение</h3>
+      <p class="text-xs text-[#8E96A8]">
+        Выберите типовую причину или напишите собственное сообщение — оно мгновенно отобразится на экране участника:
+      </p>
+
+      <div id="mod-preset-reasons" class="flex flex-wrap gap-1.5"></div>
+
+      <div>
+        <label class="block text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase mb-1.5">Текст причины для участника *</label>
+        <textarea id="mod-reason-input" rows="3"
+          placeholder="Например: Загрузите реальное фото и детское новогоднее фото..."
+          class="w-full px-3.5 py-2.5 text-xs luxury-input resize-none"></textarea>
+      </div>
+
+      <div class="flex gap-3 pt-1">
+        <button type="button" onclick="closeModActionModal()" class="flex-1 py-3 text-xs btn-royal-outline">Отмена</button>
+        <button type="button" id="mod-confirm-btn" onclick="submitModerationAction()" class="flex-1 py-3 text-xs btn-royal-gold">
+          Подтвердить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 5: USER REAL-TIME OFFICIAL WARNING POPUP (z-index: 9998)
+  ======================================================================== -->
+  <div id="user-warning-modal" style="z-index: 9998;"
+    class="fixed inset-0 hidden items-center justify-center bg-black/88 backdrop-blur-lg p-4">
+    <div class="masquerade-glass filigree-corners max-w-md w-full p-6 sm:p-8 text-center space-y-5 border-2 border-amber-400/70 shadow-[0_0_60px_rgba(245,158,11,0.28)]">
+      <div class="w-14 h-14 mx-auto rounded-full bg-amber-500/20 border border-amber-400/60 flex items-center justify-center text-2xl text-amber-300">
+        ⚠
+      </div>
+      <div>
+        <div class="text-[10px] tracking-[0.3em] text-amber-300 uppercase font-semibold">Уведомление безопасности</div>
+        <h3 class="font-crest text-xl sm:text-2xl text-white font-bold mt-1">
+          ОФИЦИАЛЬНОЕ ПРЕДУПРЕЖДЕНИЕ ОТ ОРГКОМИТЕТА
+        </h3>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#7A1626]/25 border border-amber-400/40 text-left space-y-1.5">
+        <div class="text-[10px] tracking-[0.2em] text-amber-300 uppercase">Причина предупреждения:</div>
+        <p id="user-warning-reason" class="text-sm text-[#F3E5AB] font-medium leading-relaxed">
+          Нарушение правил заполнения анкеты.
+        </p>
+      </div>
+
+      <p class="text-xs text-[#8E96A8] leading-relaxed">
+        Пожалуйста, исправьте указанные данные в своей анкете. Повторное нарушение правил приведёт к полной блокировке доступа на бал.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button type="button" onclick="acknowledgeWarningAndEdit()" class="flex-1 py-3.5 text-xs btn-royal-gold">
+          Исправить анкету сейчас
+        </button>
+        <button type="button" onclick="acknowledgeWarningOnly()" class="flex-1 py-3.5 text-xs btn-royal-outline">
+          Ознакомлен(а)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       OVERLAY 6: USER FULL-SCREEN PERMANENT BAN SCREEN (z-index: 9999)
+  ======================================================================== -->
+  <div id="user-ban-screen" style="z-index: 9999;"
+    class="fixed inset-0 hidden items-center justify-center bg-[#040507]/98 backdrop-blur-xl p-4 overflow-y-auto">
+    <div class="masquerade-glass filigree-corners max-w-lg w-full p-7 sm:p-10 text-center space-y-6 border-2 border-rose-600/80 shadow-[0_0_80px_rgba(122,22,38,0.65)]">
+      <div class="w-16 h-16 mx-auto rounded-full bg-[#7A1626]/40 border border-rose-400/70 flex items-center justify-center text-3xl text-rose-300">
+        ✕
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-[10px] tracking-[0.34em] text-rose-400 uppercase font-semibold">
+          Haunted Winter • Служба контроля бала
+        </div>
+        <h2 class="font-crest text-2xl sm:text-3xl text-white font-bold tracking-wide">
+          ДОСТУП ОГРАНИЧЕН • АККАУНТ ЗАБЛОКИРОВАН
+        </h2>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#7A1626]/30 border border-rose-500/50 text-left space-y-1.5">
+        <div class="text-[10px] tracking-[0.22em] text-rose-300 uppercase">Причина блокировки:</div>
+        <p id="user-ban-reason" class="text-sm text-[#F3E5AB] font-medium leading-relaxed">
+          Нарушение регламента участников Зимнего бала.
+        </p>
+      </div>
+
+      <p class="text-xs text-[#D6DCE8] leading-relaxed">
+        Ваша анкета автоматически скрыта из системы поиска пар и голосования Зимнего бала «Haunted Winter». Если вы считаете, что блокировка выдана по ошибке, свяжитесь с оргкомитетом или студдеканом вашей школы.
+      </p>
+
+      <div class="space-y-3 pt-1">
+        <a id="user-ban-appeal-wa" href="#" target="_blank" rel="noopener"
+          class="block w-full py-4 text-xs btn-crimson-seal">
+          Связаться с оргкомитетом в WhatsApp ↗
+        </a>
+        <div class="text-[10px] text-[#8E96A8]">
+          Статус проверяется автоматически в реальном времени
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
-    // 0. LIVE SUPABASE CONFIGURATION (CONNECTED TO YOUR PROJECT)
+    // 0. LIVE SUPABASE CONFIGURATION
     // =========================================================================
     const SUPABASE_URL = 'https://khuflwqlvjjcoyzzsikf.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_pfunqKXZuMGjkCADkoU0zQ_RomqMkO8';
@@ -1167,6 +1253,7 @@
     const GUEST_ID_KEY = 'hw_2026_guest_id';
     const SEEN_IDS_KEY = 'hw_2026_seen_ids';
     const VOTED_KEY = 'hw_2026_voted_couple';
+    const ACK_WARNING_KEY = 'hw_2026_ack_warning';
     const MASTER_ADMIN_KEY = 'HAUNTED-WINTER-2026-KAZGASA-BAKSHASARAY-VIP-MASTER-KEY-0812';
 
     const STUDENT_DEANS = {
@@ -1176,10 +1263,18 @@
       'ША': { code: 'ША', name: 'Саяхат', phone: '+7 708 061 5141', wa: '77080615141' }
     };
 
+    const MODERATION_PRESETS = [
+      'Загрузите реальное фото и детское новогоднее фото',
+      'Укажите корректные ФИО и группу',
+      'Некорректное описание анкеты',
+      'Фейковый аккаунт / дубликат',
+      'Нарушение правил бала'
+    ];
+
     const INTEREST_TAGS = [
       'Первый вальс',
       'Фотосессия у дворца',
-      'Black-Tie стиль',
+      'Викторианский стиль',
       'Живая музыка',
       'Ночной Алматы',
       'Тайна маскарада',
@@ -1204,11 +1299,13 @@
       activeFilter: 'ALL',
       photoSlide: 0,
       previewSlide: 0,
-      draftTags: ['Первый вальс', 'Фотосессия у дворца'],
+      draftTags: ['Первый вальс', 'Викторианский стиль'],
       draftPrimary: null,
       draftChild: null,
       pendingNoteTarget: null,
-      adminUnlocked: false
+      adminUnlocked: false,
+      modTargetGuestId: null,
+      modActionType: null // 'warn' | 'ban'
     };
 
     // =========================================================================
@@ -1254,7 +1351,101 @@
     }
 
     // =========================================================================
-    // 3. CLIENT-SIDE IMAGE COMPRESSION + SUPABASE STORAGE UPLOAD
+    // 3. STATUS PARSERS & REAL-TIME USER ENFORCEMENT (BAN / WARNING ALERTS)
+    // =========================================================================
+    function isStatusBanned(statusStr) {
+      return typeof statusStr === 'string' && statusStr.startsWith('Заблокирован');
+    }
+
+    function isStatusWarned(statusStr) {
+      return typeof statusStr === 'string' && statusStr.startsWith('Предупреждение');
+    }
+
+    function extractStatusReason(statusStr, fallback) {
+      if (!statusStr || typeof statusStr !== 'string') return fallback;
+      const colonIdx = statusStr.indexOf(':');
+      if (colonIdx !== -1 && statusStr.slice(colonIdx + 1).trim()) {
+        return statusStr.slice(colonIdx + 1).trim();
+      }
+      return fallback;
+    }
+
+    function enforceCurrentUserModerationState() {
+      const banScreen = document.getElementById('user-ban-screen');
+      const warnModal = document.getElementById('user-warning-modal');
+      const warnStrip = document.getElementById('persistent-warning-strip');
+
+      if (!state.user) {
+        banScreen.classList.add('hidden');
+        banScreen.classList.remove('flex');
+        warnModal.classList.add('hidden');
+        warnModal.classList.remove('flex');
+        warnStrip.classList.add('hidden');
+        return;
+      }
+
+      const rawStatus = state.user.status || 'Активен';
+
+      // 1. FULL-SCREEN INESCAPABLE BAN SCREEN
+      if (isStatusBanned(rawStatus)) {
+        const reason = extractStatusReason(rawStatus, 'Нарушение правил участников Зимнего бала.');
+        document.getElementById('user-ban-reason').textContent = reason;
+
+        const dean = (state.user.institution === 'kazgasa' && STUDENT_DEANS[state.user.school])
+          ? STUDENT_DEANS[state.user.school]
+          : STUDENT_DEANS['ШИ'];
+        const appealMsg = `Здравствуйте, ${dean.name}! Мой аккаунт на сайте Haunted Winter (${state.user.name}) был заблокирован по причине: «${reason}». Хочу уточнить детали.`;
+        document.getElementById('user-ban-appeal-wa').href = buildWhatsAppUrl(dean.wa, appealMsg);
+
+        warnModal.classList.add('hidden');
+        warnModal.classList.remove('flex');
+        banScreen.classList.remove('hidden');
+        banScreen.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        return;
+      } else {
+        banScreen.classList.add('hidden');
+        banScreen.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      // 2. OFFICIAL WARNING MODAL & PERSISTENT STRIP
+      if (isStatusWarned(rawStatus)) {
+        const reason = extractStatusReason(rawStatus, 'Пожалуйста, проверьте корректность данных вашей анкеты.');
+        document.getElementById('persistent-warning-text').textContent = reason;
+        warnStrip.classList.remove('hidden');
+
+        const ackKeyVal = `${state.user.id}::${rawStatus}`;
+        const alreadyAck = localStorage.getItem(ACK_WARNING_KEY) === ackKeyVal;
+        if (!alreadyAck) {
+          document.getElementById('user-warning-reason').textContent = reason;
+          warnModal.classList.remove('hidden');
+          warnModal.classList.add('flex');
+        }
+      } else {
+        warnStrip.classList.add('hidden');
+        warnModal.classList.add('hidden');
+        warnModal.classList.remove('flex');
+      }
+    }
+
+    function acknowledgeWarningOnly() {
+      if (state.user && isStatusWarned(state.user.status)) {
+        localStorage.setItem(ACK_WARNING_KEY, `${state.user.id}::${state.user.status}`);
+      }
+      const warnModal = document.getElementById('user-warning-modal');
+      warnModal.classList.add('hidden');
+      warnModal.classList.remove('flex');
+    }
+
+    function acknowledgeWarningAndEdit() {
+      acknowledgeWarningOnly();
+      switchTab('profile');
+      document.getElementById('workspace-anchor').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. CLIENT-SIDE IMAGE COMPRESSION + SUPABASE STORAGE UPLOAD
     // =========================================================================
     function compressImageFile(file, maxWidth = 900, quality = 0.82) {
       return new Promise((resolve, reject) => {
@@ -1291,7 +1482,7 @@
         }
         syncFormPhotoPreviews();
         updateLiveProfilePreview();
-        showToast(slot === 'primary' ? 'Главное фото загружено' : 'Детское фото добавлено');
+        showToast(slot === 'primary' ? 'Главное фото загружено' : 'Детское новогоднее фото добавлено');
       } catch (e) {
         showToast('Не удалось прочитать изображение');
       }
@@ -1327,7 +1518,7 @@
     }
 
     // =========================================================================
-    // 4. LIVE SUPABASE DATA SYNCHRONIZATION
+    // 5. LIVE SUPABASE DATA SYNCHRONIZATION
     // =========================================================================
     async function syncAllFromSupabase(silent = true) {
       const dot = document.getElementById('db-status-dot');
@@ -1389,9 +1580,11 @@
           }
         }
 
+        const activeCount = state.guests.filter(g => !isStatusBanned(g.status)).length;
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        label.textContent = `База данных подключена • Live (${state.guests.length} гостей)`;
+        label.textContent = `База данных подключена • Live (${activeCount} гостей)`;
 
+        enforceCurrentUserModerationState();
         refreshAllViews();
         if (!silent) showToast('Данные бала обновлены');
       } catch (err) {
@@ -1407,7 +1600,7 @@
     }
 
     // =========================================================================
-    // 5. REGISTRATION & PROFILE MANAGEMENT
+    // 6. REGISTRATION & PROFILE MANAGEMENT
     // =========================================================================
     function renderInterestChips() {
       const container = document.getElementById('form-tag-chips');
@@ -1507,7 +1700,7 @@
       document.getElementById('prev-bar-0').style.width = state.previewSlide === 0 ? '100%' : '45%';
       document.getElementById('prev-bar-1').style.width = state.previewSlide === 1 ? '100%' : '0%';
       document.getElementById('live-card-slide-badge').textContent =
-        state.previewSlide === 1 ? 'В детстве • Архив' : 'Сейчас';
+        state.previewSlide === 1 ? 'Детское новогоднее' : 'Сейчас';
 
       const photoEl = document.getElementById('live-card-photo');
       const emptyEl = document.getElementById('live-card-empty');
@@ -1557,6 +1750,7 @@
 
     async function toggleSleepMode(isSleeping) {
       if (!state.user) return;
+      if (isStatusBanned(state.user.status)) return;
       const newStatus = isSleeping ? 'Спящий' : 'Активен';
       const { error } = await sb.from('guests').update({ status: newStatus }).eq('id', state.user.id);
       if (!error) {
@@ -1598,6 +1792,13 @@
           ? await uploadPhotoToSupabaseStorage(state.draftChild, 'childhood')
           : null;
 
+        let nextStatus = isSleeping ? 'Спящий' : 'Активен';
+        if (state.user && isStatusBanned(state.user.status)) {
+          nextStatus = state.user.status;
+        } else if (state.user && isStatusWarned(state.user.status)) {
+          nextStatus = state.user.status;
+        }
+
         const payload = {
           name,
           age,
@@ -1612,7 +1813,7 @@
           childhood_photo: childUrl,
           whatsapp,
           instagram,
-          status: state.user?.status === 'Забанен' ? 'Забанен' : (isSleeping ? 'Спящий' : 'Активен')
+          status: nextStatus
         };
 
         if (state.user?.id) {
@@ -1638,7 +1839,7 @@
     }
 
     // =========================================================================
-    // 6. MATCHMAKING LOGIC, MUTUAL MATCHES & STUDENT DEAN ROUTING
+    // 7. MATCHMAKING LOGIC, MUTUAL MATCHES & STUDENT DEAN ROUTING
     // =========================================================================
     function getMySentLikeIds() {
       if (!state.myGuestId) return new Set();
@@ -1651,7 +1852,7 @@
       const incoming = state.likes.filter(l => l.toId === String(state.myGuestId) && !mySent.has(l.fromId));
       const uniqueBySender = new Map();
       incoming.forEach(l => {
-        const sender = state.guests.find(g => g.id === l.fromId && g.status !== 'Забанен');
+        const sender = state.guests.find(g => g.id === l.fromId && !isStatusBanned(g.status));
         if (sender && !uniqueBySender.has(sender.id)) {
           uniqueBySender.set(sender.id, { like: l, guest: sender });
         }
@@ -1668,7 +1869,7 @@
       const mutualIds = [...mySent].filter(id => incomingFromIds.has(id));
       return mutualIds
         .map(id => {
-          const partner = state.guests.find(g => g.id === id);
+          const partner = state.guests.find(g => g.id === id && !isStatusBanned(g.status));
           if (!partner) return null;
           const theirLike = state.likes.find(l => l.fromId === id && l.toId === String(state.myGuestId));
           return { partner, note: theirLike?.note || '' };
@@ -1678,7 +1879,9 @@
 
     function getAllConfirmedPairsGlobally() {
       const pairMap = new Map();
-      const guestById = new Map(state.guests.map(g => [g.id, g]));
+      const guestById = new Map(
+        state.guests.filter(g => !isStatusBanned(g.status)).map(g => [g.id, g])
+      );
 
       state.likes.forEach(l1 => {
         const reciprocal = state.likes.find(l2 => l2.fromId === l1.toId && l2.toId === l1.fromId);
@@ -1746,16 +1949,14 @@
 
       return state.guests.filter(g => {
         if (state.myGuestId && g.id === String(state.myGuestId)) return false;
-        if (g.status === 'Забанен' || g.status === 'Спящий') return false;
+        if (isStatusBanned(g.status) || g.status === 'Спящий') return false;
         if (state.seenIds.includes(g.id)) return false;
         if (mySent.has(g.id)) return false;
 
-        // Gender preference filter
         if (state.user && state.user.lookingFor !== 'all') {
           if (g.gender !== state.user.lookingFor) return false;
         }
 
-        // Strict rule: external university guests ONLY see KazGASA students
         if (isExternalUser && g.institution !== 'kazgasa') return false;
 
         if (state.activeFilter === 'KAZGASA' && g.institution !== 'kazgasa') return false;
@@ -1841,7 +2042,7 @@
             <div onclick="switchCardPhotoSlide(1)" class="absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer"></div>
 
             <div class="absolute top-7 right-3 z-20 px-2.5 py-1 rounded-full bg-black/65 border border-[#D4AF37]/40 text-[9px] tracking-[0.18em] text-[#F3E5AB] uppercase">
-              ${state.photoSlide === 1 ? 'В детстве • Архив' : 'Сейчас'}
+              ${state.photoSlide === 1 ? 'Детское новогоднее' : 'Сейчас'}
             </div>
 
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050608] via-[#050608]/88 to-transparent p-5 pt-20 pointer-events-none">
@@ -2053,7 +2254,7 @@
     }
 
     // =========================================================================
-    // 7. RENDER INCOMING LIKES & MUTUAL MATCHES
+    // 8. RENDER INCOMING LIKES & MUTUAL MATCHES
     // =========================================================================
     function renderLikesSection() {
       const mount = document.getElementById('likes-grid-mount');
@@ -2155,7 +2356,7 @@
     }
 
     // =========================================================================
-    // 8. WHISPERING WALL & CORONATION VOTING
+    // 9. WHISPERING WALL & CORONATION VOTING
     // =========================================================================
     async function publishSecretWhisper(event) {
       event.preventDefault();
@@ -2265,19 +2466,10 @@
     }
 
     // =========================================================================
-    // 9. VIP TICKET, LIVE ANALYTICS & STUDENT DEANS
+    // 10. LIVE ANALYTICS & STUDENT DEANS (VIP TICKET REMOVED)
     // =========================================================================
-    function renderTicketAndStats() {
-      const u = state.user;
-      document.getElementById('vip-pass-name').textContent = u ? u.name : 'Гость бала (заполните анкету)';
-      document.getElementById('vip-pass-school').textContent = u
-        ? `${u.institution === 'kazgasa' ? 'КазГАСА • ' + u.school : u.school} • ${u.group}`
-        : 'КазГАСА • Дворец «Бақшасарай»';
-      document.getElementById('vip-pass-number').textContent = u
-        ? String(u.id).slice(0, 8).toUpperCase()
-        : '2026-VIP';
-
-      const activeGuests = state.guests.filter(g => g.status !== 'Забанен');
+    function renderStatsAndDeans() {
+      const activeGuests = state.guests.filter(g => !isStatusBanned(g.status));
       const kazCount = activeGuests.filter(g => g.institution === 'kazgasa').length;
       const extCount = activeGuests.filter(g => g.institution === 'external').length;
       const pairsCount = getAllConfirmedPairsGlobally().length;
@@ -2324,7 +2516,7 @@
     }
 
     // =========================================================================
-    // 10. ORGANIZER MODERATION CONSOLE
+    // 11. ORGANIZER MODERATION CONSOLE (WITH REASON MODAL & REAL-TIME SYNC)
     // =========================================================================
     function openAdminGateModal() {
       const modal = document.getElementById('admin-gate-modal');
@@ -2367,53 +2559,170 @@
       document.getElementById('section-admin').classList.add('hidden');
     }
 
+    function openModActionModal(guestId, actionType) {
+      const guest = state.guests.find(g => g.id === String(guestId));
+      if (!guest) return;
+
+      state.modTargetGuestId = String(guestId);
+      state.modActionType = actionType;
+
+      const isBan = actionType === 'ban';
+      document.getElementById('mod-action-badge').textContent = isBan ? 'Блокировка аккаунта' : 'Официальное предупреждение';
+      document.getElementById('mod-action-badge').className = `text-[10px] tracking-[0.26em] uppercase font-semibold ${
+        isBan ? 'text-rose-400' : 'text-amber-300'
+      }`;
+      document.getElementById('mod-action-target-name').textContent = guest.name;
+      document.getElementById('mod-action-title').textContent = isBan
+        ? 'Заблокировать участника'
+        : 'Выдать предупреждение';
+
+      const confirmBtn = document.getElementById('mod-confirm-btn');
+      confirmBtn.textContent = isBan ? 'Заблокировать сейчас' : 'Отправить предупреждение';
+      confirmBtn.className = `flex-1 py-3 text-xs ${isBan ? 'btn-crimson-seal' : 'btn-royal-gold'}`;
+
+      const presetsMount = document.getElementById('mod-preset-reasons');
+      presetsMount.innerHTML = MODERATION_PRESETS.map(r => `
+        <button type="button" onclick="selectModPresetReason('${r.replace(/'/g, "\\'")}')"
+          class="px-2.5 py-1 rounded-lg bg-[#07090E] border border-[#D4AF37]/25 text-[10px] text-[#D6DCE8] hover:border-[#D4AF37] transition text-left">
+          ${r}
+        </button>
+      `).join('');
+
+      document.getElementById('mod-reason-input').value = MODERATION_PRESETS[0];
+      const modal = document.getElementById('mod-action-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function selectModPresetReason(reasonText) {
+      document.getElementById('mod-reason-input').value = reasonText;
+    }
+
+    function closeModActionModal() {
+      const modal = document.getElementById('mod-action-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      state.modTargetGuestId = null;
+      state.modActionType = null;
+    }
+
+    async function submitModerationAction() {
+      if (!state.modTargetGuestId || !state.modActionType) return;
+      const reason = document.getElementById('mod-reason-input').value.trim();
+      if (!reason) {
+        showToast('Укажите причину для участника');
+        return;
+      }
+
+      const prefix = state.modActionType === 'ban' ? 'Заблокирован' : 'Предупреждение';
+      const newStatus = `${prefix}: ${reason}`;
+      const targetId = state.modTargetGuestId;
+
+      closeModActionModal();
+      await adminSetGuestStatus(targetId, newStatus);
+    }
+
     async function adminSetGuestStatus(guestId, newStatus) {
-      await sb.from('guests').update({ status: newStatus }).eq('id', guestId);
-      await syncAllFromSupabase(true);
-      showToast(`Статус обновлён: ${newStatus}`);
+      try {
+        const { data, error } = await sb
+          .from('guests')
+          .update({ status: newStatus })
+          .eq('id', guestId)
+          .select();
+
+        if (error) throw error;
+
+        // Also update local state immediately for snappy UI feedback
+        const localGuest = state.guests.find(g => g.id === String(guestId));
+        if (localGuest) localGuest.status = newStatus;
+
+        await syncAllFromSupabase(true);
+        showToast(`Статус обновлён: ${newStatus}`);
+      } catch (err) {
+        console.error('Moderation update error:', err);
+        showToast('Ошибка обновления статуса: ' + (err.message || 'проверьте права RLS в Supabase'));
+      }
     }
 
     async function adminDeleteGuest(guestId) {
-      await sb.from('guests').delete().eq('id', guestId);
-      await syncAllFromSupabase(true);
-      showToast('Анкета удалена из базы');
+      try {
+        const { error } = await sb.from('guests').delete().eq('id', guestId);
+        if (error) throw error;
+        await syncAllFromSupabase(true);
+        showToast('Анкета удалена из базы');
+      } catch (err) {
+        showToast('Ошибка удаления анкеты: ' + (err.message || 'проверьте сеть'));
+      }
     }
 
     function renderAdminTable() {
       if (!state.adminUnlocked) return;
       const tbody = document.getElementById('admin-table-body');
-      tbody.innerHTML = state.guests.map(g => `
-        <tr>
-          <td class="py-3 px-3">
-            <div class="flex items-center gap-2.5">
-              <img src="${g.primaryPhoto}" class="w-9 h-9 rounded-lg object-cover" />
-              <div>
-                <div class="text-white font-medium">${g.name}, ${g.age}</div>
-                <div class="text-[10px] text-[#8E96A8]">${g.group}</div>
+      if (!state.guests.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-6 text-center text-xs text-[#8E96A8]">Зарегистрированных гостей пока нет</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = state.guests.map(g => {
+        const banned = isStatusBanned(g.status);
+        const warned = isStatusWarned(g.status);
+        const badgeClass = banned
+          ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+          : warned
+            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+            : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+
+        return `
+          <tr>
+            <td class="py-3 px-3">
+              <div class="flex items-center gap-2.5">
+                <img src="${g.primaryPhoto}" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+                <div>
+                  <div class="text-white font-medium">${g.name}, ${g.age}</div>
+                  <div class="text-[10px] text-[#8E96A8]">${g.group}</div>
+                </div>
               </div>
-            </div>
-          </td>
-          <td class="py-3 px-3 text-[#D6DCE8]">${g.institution === 'kazgasa' ? 'КазГАСА • ' + g.school : g.school}</td>
-          <td class="py-3 px-3 text-[#8E96A8]">${g.whatsapp}<br/>${g.instagram}</td>
-          <td class="py-3 px-3">
-            <span class="px-2 py-0.5 rounded-full text-[10px] ${
-              g.status === 'Забанен' ? 'bg-red-500/20 text-red-300' :
-              g.status === 'Предупреждение' ? 'bg-amber-500/20 text-amber-300' :
-              'bg-emerald-500/20 text-emerald-300'
-            }">${g.status}</span>
-          </td>
-          <td class="py-3 px-3 text-right space-x-1.5">
-            <button type="button" onclick="adminSetGuestStatus('${g.id}', 'Предупреждение')" class="px-2 py-1 rounded bg-amber-500/20 text-amber-200 text-[10px]">Предупр.</button>
-            <button type="button" onclick="adminSetGuestStatus('${g.id}', 'Активен')" class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-200 text-[10px]">Активен</button>
-            <button type="button" onclick="adminSetGuestStatus('${g.id}', 'Забанен')" class="px-2 py-1 rounded bg-red-500/20 text-red-200 text-[10px]">Бан</button>
-            <button type="button" onclick="adminDeleteGuest('${g.id}')" class="px-2 py-1 rounded bg-white/10 text-white text-[10px]">Удалить</button>
-          </td>
-        </tr>
-      `).join('');
+            </td>
+            <td class="py-3 px-3 text-[#D6DCE8]">${g.institution === 'kazgasa' ? 'КазГАСА • ' + g.school : g.school}</td>
+            <td class="py-3 px-3 text-[#8E96A8]">${g.whatsapp}<br/>${g.instagram}</td>
+            <td class="py-3 px-3 max-w-xs">
+              <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] leading-snug ${badgeClass}">
+                ${g.status}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-right">
+              <div class="inline-flex flex-wrap justify-end gap-1.5">
+                <button type="button" onclick="openModActionModal('${g.id}', 'warn')"
+                  class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] hover:bg-amber-500/30 transition">
+                  Предупредить
+                </button>
+                <button type="button" onclick="openModActionModal('${g.id}', 'ban')"
+                  class="px-2.5 py-1.5 rounded-lg bg-rose-600/25 border border-rose-500/45 text-rose-200 text-[10px] hover:bg-rose-600/40 transition">
+                  Заблокировать
+                </button>
+                ${(banned || warned) ? `
+                  <button type="button" onclick="adminSetGuestStatus('${g.id}', 'Активен')"
+                    class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] hover:bg-emerald-500/30 transition">
+                    Снять статус
+                  </button>
+                ` : ''}
+                <button type="button" onclick="adminDeleteGuest('${g.id}')"
+                  class="px-2.5 py-1.5 rounded-lg bg-white/10 text-white/80 text-[10px] hover:bg-white/20 transition">
+                  Удалить
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     // =========================================================================
-    // 11. NAVIGATION & VIEW REFRESH
+    // 12. NAVIGATION & VIEW REFRESH
     // =========================================================================
     function switchTab(tabName) {
       state.activeTab = tabName;
@@ -2454,12 +2763,12 @@
       renderLikesSection();
       renderMatchesSection();
       renderSecretsAndCrown();
-      renderTicketAndStats();
+      renderStatsAndDeans();
       renderAdminTable();
     }
 
     // =========================================================================
-    // 12. AUDIBLE NEOCLASSICAL WALTZ SYNTHESIZER (WEB AUDIO API)
+    // 13. AUDIBLE NEOCLASSICAL WALTZ SYNTHESIZER (WEB AUDIO API)
     // =========================================================================
     let audioCtx = null;
     let masterGain = null;
@@ -2467,12 +2776,11 @@
     let waltzTimer = null;
     let waltzStep = 0;
 
-    // D Minor Neoclassical Waltz Progression (3/4 Time)
     const WALTZ_MEASURES = [
-      { bass: 146.83, chord: [220.00, 261.63, 349.23], melody: [587.33, 523.25, 440.00] }, // Dm7
-      { bass: 116.54, chord: [233.08, 293.66, 349.23], melody: [466.16, 523.25, 587.33] }, // Bbmaj7
-      { bass: 98.00,  chord: [196.00, 233.08, 293.66], melody: [659.25, 587.33, 523.25] }, // Gm
-      { bass: 110.00, chord: [220.00, 277.18, 329.63], melody: [440.00, 554.37, 659.25] }  // A7
+      { bass: 146.83, chord: [220.00, 261.63, 349.23], melody: [587.33, 523.25, 440.00] },
+      { bass: 116.54, chord: [233.08, 293.66, 349.23], melody: [466.16, 523.25, 587.33] },
+      { bass: 98.00,  chord: [196.00, 233.08, 293.66], melody: [659.25, 587.33, 523.25] },
+      { bass: 110.00, chord: [220.00, 277.18, 329.63], melody: [440.00, 554.37, 659.25] }
     ];
 
     function initAudioEngine() {
@@ -2541,7 +2849,6 @@
       if (isWaltzPlaying) {
         icon.textContent = '❚❚';
         eq.classList.add('eq-playing');
-        // Immediate welcoming celesta arpeggio on click
         [293.66, 349.23, 440.00, 587.33].forEach((f, i) => {
           setTimeout(() => playSynthVoice(f, 1.4, 'sine', 0.18), i * 85);
         });
@@ -2561,7 +2868,7 @@
     }
 
     // =========================================================================
-    // 13. COUNTDOWN TIMER, 3D VIP CARD TILT & SNOWFALL CANVAS
+    // 14. COUNTDOWN TIMER & SNOWFALL CANVAS
     // =========================================================================
     function startCountdownTimer() {
       const targetTs = new Date('2026-12-08T17:00:00+05:00').getTime();
@@ -2578,20 +2885,6 @@
       }
       update();
       setInterval(update, 1000);
-    }
-
-    function initVipPassTilt() {
-      const card = document.getElementById('vip-pass-card');
-      if (!card) return;
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-      });
     }
 
     function startWinterCanvas() {
@@ -2640,12 +2933,11 @@
     }
 
     // =========================================================================
-    // 14. INITIALIZATION ON WINDOW LOAD
+    // 15. INITIALIZATION ON WINDOW LOAD
     // =========================================================================
     window.onload = async function () {
       startWinterCanvas();
       startCountdownTimer();
-      initVipPassTilt();
       renderInterestChips();
       renderDeansList();
       setDiscoverFilter('ALL');
@@ -2659,8 +2951,11 @@
         switchTab('profile');
       }
 
-      // Background live sync every 15 seconds
-      setInterval(() => syncAllFromSupabase(true), 15000);
+      // Real-time sync every 6 seconds so warnings and bans appear immediately on user's screen
+      setInterval(() => syncAllFromSupabase(true), 6000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) syncAllFromSupabase(true);
+      });
     };
   </script>
 </body>
