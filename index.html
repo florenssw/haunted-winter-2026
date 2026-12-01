@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HAUNTED WINTER — Зимний бал 2026 | @haunted.winter.kazgasa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #050608;
+      --silk-dark: #0B0D12;
+      --velvet-card: rgba(13, 16, 24, 0.84);
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --crimson: #7A1626;
+      --crimson-glow: rgba(122, 22, 38, 0.55);
+      --platinum: #E8ECF2;
+      --muted: #8E96A8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--obsidian);
+      color: var(--platinum);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(28, 36, 56, 0.42) 0%, rgba(5, 6, 8, 0.96) 58%),
+        var(--obsidian);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-crest { font-family: 'Cinzel', serif; }
+    .font-editorial { font-family: 'Cormorant Garamond', serif; }
+
+    /* Shimmering Metallic Foil Text */
+    .foil-title {
+      background: linear-gradient(
+        115deg,
+        #8e95a5 0%,
+        #ffffff 22%,
+        #f3e5ab 45%,
+        #d4af37 55%,
+        #ffffff 78%,
+        #9aa2b2 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: foilShimmer 7s linear infinite;
+      text-shadow: 0 10px 35px rgba(212, 175, 55, 0.16);
+    }
+
+    @keyframes foilShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Glass & Filigree Panels */
+    .masquerade-glass {
+      background: linear-gradient(160deg, rgba(16, 20, 30, 0.86) 0%, rgba(9, 11, 16, 0.92) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(243, 229, 171, 0.12);
+    }
+
+    .filigree-corners {
+      position: relative;
+    }
+    .filigree-corners::before,
+    .filigree-corners::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(212, 175, 55, 0.55);
+      pointer-events: none;
+    }
+    .filigree-corners::before {
+      top: 10px;
+      left: 10px;
+      border-top: 1px solid;
+      border-left: 1px solid;
+    }
+    .filigree-corners::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 1px solid;
+      border-right: 1px solid;
+    }
+
+    /* Royal Buttons */
+    .btn-royal-gold {
+      background: linear-gradient(135deg, #b88f28 0%, #f3e5ab 48%, #c99d2e 100%);
+      color: #07080b;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .btn-royal-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(212, 175, 55, 0.42);
+      filter: brightness(1.04);
+    }
+    .btn-royal-gold:active {
+      transform: scale(0.98);
+    }
+
+    .btn-royal-outline {
+      background: rgba(15, 18, 27, 0.72);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 12px;
+      transition: all 0.22s ease;
+    }
+    .btn-royal-outline:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .btn-crimson-seal {
+      background: linear-gradient(135deg, #5d0e1b 0%, #8f1d30 50%, #590c18 100%);
+      color: #fce8ec;
+      border: 1px solid rgba(243, 229, 171, 0.32);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-radius: 12px;
+      box-shadow: 0 10px 26px rgba(122, 22, 38, 0.45);
+      transition: all 0.22s ease;
+    }
+    .btn-crimson-seal:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* Inputs */
+    .luxury-input {
+      background: rgba(7, 9, 14, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      color: #f4f6fa;
+      border-radius: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .luxury-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+    .luxury-input::placeholder {
+      color: #5e6678;
+    }
+
+    /* Garland Orbs Animation */
+    @keyframes orbPulse {
+      0%, 100% { opacity: 0.65; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .garland-orb {
+      animation: orbPulse 3.6s ease-in-out infinite;
+    }
+
+    /* Equalizer Bars */
+    @keyframes eqDance {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+    .eq-playing span:nth-child(1) { animation: eqDance 0.75s ease-in-out infinite; }
+    .eq-playing span:nth-child(2) { animation: eqDance 0.55s ease-in-out 0.15s infinite; }
+    .eq-playing span:nth-child(3) { animation: eqDance 0.85s ease-in-out 0.3s infinite; }
+    .eq-playing span:nth-child(4) { animation: eqDance 0.65s ease-in-out 0.1s infinite; }
+
+    /* Swipe Card Transitions */
+    .swipe-card-shell {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .card-fly-left {
+      transform: translateX(-125%) rotate(-14deg) !important;
+      opacity: 0 !important;
+    }
+    .card-fly-right {
+      transform: translateX(125%) rotate(14deg) !important;
+      opacity: 0 !important;
+    }
+
+    /* Archival Childhood Filter */
+    .childhood-sepia {
+      filter: sepia(0.24) contrast(1.06) brightness(0.96);
+    }
+
+    /* Holographic VIP Card */
+    .vip-pass-card {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(212, 175, 55, 0.22), transparent 48%),
+        radial-gradient(circle at 85% 85%, rgba(122, 22, 38, 0.28), transparent 52%),
+        linear-gradient(145deg, #0d1018 0%, #050608 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 20px;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(243, 229, 171, 0.35);
+      transition: transform 0.16s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in-up {
+      animation: fadeInUp 0.4s ease forwards;
+    }
+
+    /* Hide Scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB]">
+
+  <!-- Interactive Snow & Golden Stardust Canvas -->
+  <canvas id="winter-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Floating Neoclassical Waltz Synthesizer Bar -->
+  <div class="fixed top-3 right-3 sm:top-5 sm:right-5 z-40">
+    <div class="masquerade-glass px-3.5 py-2.5 flex items-center gap-3 border border-[#D4AF37]/40 shadow-2xl">
+      <button type="button" id="waltz-toggle-btn" onclick="toggleWaltzMusic()"
+        class="w-9 h-9 rounded-full bg-gradient-to-br from-[#F3E5AB] to-[#B88F28] text-[#06070A] flex items-center justify-center shadow-lg hover:scale-105 transition"
+        title="Включить или выключить вальс бала">
+        <span id="waltz-icon" class="text-xs font-bold ml-0.5">▶</span>
+      </button>
+      <div class="hidden sm:block">
+        <div class="flex items-center gap-2">
+          <span class="text-[9px] tracking-[0.24em] text-[#D4AF37] uppercase">Nocturne Waltz</span>
+          <div id="waltz-eq" class="flex items-end gap-[2px] h-4">
+            <span class="w-[2px] h-1 bg-[#F3E5AB] rounded-full"></span>
+            <span class="w-[2px] h-2 bg-[#D4AF37] rounded-full"></span>
+            <span class="w-[2px] h-1 bg-[#F3E5AB] rounded-full"></span>
+            <span class="w-[2px] h-2 bg-[#D4AF37] rounded-full"></span>
+          </div>
+        </div>
+        <div class="text-[10px] text-[#8E96A8]">D Minor • Камерный вальс</div>
+      </div>
+      <input id="waltz-volume" type="range" min="0" max="1" step="0.02" value="0.45"
+        oninput="updateWaltzVolume(this.value)"
+        class="w-16 sm:w-20 accent-[#D4AF37] cursor-pointer" title="Громкость музыки" />
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="masquerade-glass px-5 py-3 border border-[#D4AF37]/50 text-xs text-[#F3E5AB] tracking-wide shadow-2xl flex items-center gap-2.5">
+      <span class="text-[#D4AF37]">✦</span>
+      <span id="toast-text">Уведомление</span>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       HERO POSTER SECTION — HAUNTED WINTER 2026 (БАҚШАСАРАЙ)
+  ======================================================================== -->
+  <header class="relative z-10 min-h-[92vh] flex flex-col justify-between overflow-hidden border-b border-[#D4AF37]/20">
+    <!-- Top Festive Garland SVG -->
+    <div class="w-full overflow-hidden pointer-events-none select-none">
+      <svg viewBox="0 0 1440 110" class="w-full h-20 sm:h-28 preserve-3d" fill="none">
+        <path d="M-20,10 Q360,95 720,25 Q1080,95 1460,10" stroke="rgba(212,175,55,0.32)" stroke-width="1.3" />
+        <circle cx="140" cy="42" r="4.5" fill="#F3E5AB" class="garland-orb" />
+        <circle cx="290" cy="56" r="4" fill="#9E2A3B" class="garland-orb" style="animation-delay:0.6s" />
+        <circle cx="450" cy="50" r="4.5" fill="#A5C8FF" class="garland-orb" style="animation-delay:1.2s" />
+        <circle cx="610" cy="34" r="4" fill="#F3E5AB" class="garland-orb" style="animation-delay:1.8s" />
+        <circle cx="830" cy="34" r="4.5" fill="#A5C8FF" class="garland-orb" style="animation-delay:0.4s" />
+        <circle cx="990" cy="50" r="4" fill="#F3E5AB" class="garland-orb" style="animation-delay:1s" />
+        <circle cx="1150" cy="56" r="4.5" fill="#9E2A3B" class="garland-orb" style="animation-delay:1.6s" />
+        <circle cx="1300" cy="42" r="4" fill="#F3E5AB" class="garland-orb" style="animation-delay:2.2s" />
+      </svg>
+    </div>
+
+    <!-- Center Crest, Title, Countdown & Primary CTAs -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center my-auto py-6">
+      <!-- Live DB Status Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B0D12]/90 border border-[#D4AF37]/30 mb-6">
+        <span id="db-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="db-status-label" class="text-[10px] tracking-[0.26em] text-[#D4AF37] uppercase">
+          База данных подключена • Live
+        </span>
+      </div>
+
+      <!-- Filigree Snowflake Crest -->
+      <div class="flex justify-center mb-4">
+        <svg class="w-16 h-16 sm:w-20 sm:h-20 text-[#F3E5AB] drop-shadow-[0_0_18px_rgba(212,175,55,0.45)]" viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="44" stroke="url(#goldGrad)" stroke-width="0.8" stroke-dasharray="3 3" />
+          <path d="M50 8V92M8 50H92M20 20L80 80M80 20L20 80" stroke="url(#goldGrad)" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M50 18L43 26M50 18L57 26M50 82L43 74M50 82L57 74M18 50L26 43M18 50L26 57M82 50L74 43M82 50L74 57" stroke="#F3E5AB" stroke-width="1.2" stroke-linecap="round" />
+          <polygon points="50,36 64,50 50,64 36,50" stroke="#D4AF37" stroke-width="1.3" fill="rgba(212,175,55,0.12)" />
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F3E5AB" />
+              <stop offset="50%" stop-color="#D4AF37" />
+              <stop offset="100%" stop-color="#F3E5AB" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="text-[11px] sm:text-xs tracking-[0.42em] text-[#D4AF37] uppercase mb-2">
+        Зимний бал КазГАСА • @haunted.winter.kazgasa
+      </div>
+
+      <h1 class="font-crest text-4xl sm:text-6xl md:text-7xl font-bold tracking-[0.14em] foil-title leading-tight">
+        HAUNTED WINTER
+      </h1>
+
+      <p class="font-editorial italic text-xl sm:text-2xl text-[#D6DCE8] mt-3 max-w-2xl mx-auto">
+        «Там, где зима встречается с тьмой. Там, где оживает магия»
+      </p>
+
+      <!-- Event Date & Venue Bar -->
+      <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-8 px-6 py-3 rounded-2xl bg-[#0B0D12]/80 border border-[#D4AF37]/25 text-xs tracking-[0.2em] uppercase">
+        <span class="text-[#F3E5AB] font-semibold">08.12.2026 • 17:00</span>
+        <span class="hidden sm:inline text-[#D4AF37]/40">|</span>
+        <span class="text-[#E8ECF2]">Алматы • Дворец «Бақшасарай»</span>
+      </div>
+
+      <!-- Live Countdown Timer -->
+      <div class="mt-7 grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+        <div class="masquerade-glass py-3 px-2">
+          <div id="cd-days" class="font-crest text-xl sm:text-3xl text-[#F3E5AB] font-bold">00</div>
+          <div class="text-[9px] tracking-[0.22em] text-[#8E96A8] uppercase mt-1">Дней</div>
+        </div>
+        <div class="masquerade-glass py-3 px-2">
+          <div id="cd-hours" class="font-crest text-xl sm:text-3xl text-[#F3E5AB] font-bold">00</div>
+          <div class="text-[9px] tracking-[0.22em] text-[#8E96A8] uppercase mt-1">Часов</div>
+        </div>
+        <div class="masquerade-glass py-3 px-2">
+          <div id="cd-mins" class="font-crest text-xl sm:text-3xl text-[#F3E5AB] font-bold">00</div>
+          <div class="text-[9px] tracking-[0.22em] text-[#8E96A8] uppercase mt-1">Минут</div>
+        </div>
+        <div class="masquerade-glass py-3 px-2">
+          <div id="cd-secs" class="font-crest text-xl sm:text-3xl text-[#D4AF37] font-bold">00</div>
+          <div class="text-[9px] tracking-[0.22em] text-[#8E96A8] uppercase mt-1">Секунд</div>
+        </div>
+      </div>
+
+      <!-- Hero Action Buttons -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <button type="button" onclick="goToPrimaryAction()" class="px-7 py-4 text-xs btn-royal-gold">
+          Создать анкету и найти пару
+        </button>
+        <button type="button" onclick="copyInviteLink()" class="px-6 py-4 text-xs btn-royal-outline">
+          Скопировать ссылку-приглашение
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Architectural Silhouette of "Бақшасарай" Palace with Glowing Arched Windows -->
+    <div class="w-full pointer-events-none select-none mt-4">
+      <svg viewBox="0 0 1440 130" class="w-full h-20 sm:h-28" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="palaceBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#111521" />
+            <stop offset="100%" stop-color="#050608" />
+          </linearGradient>
+          <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE7A3" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.2" />
+          </radialGradient>
+        </defs>
+        <!-- Pine & Palace Roofline -->
+        <path d="M0,130 L0,92 L90,92 L115,65 L140,92 L260,92 L260,68 L470,68 L520,42 L720,24 L920,42 L970,68 L1180,68 L1180,92 L1300,92 L1325,65 L1350,92 L1440,92 L1440,130 Z"
+          fill="url(#palaceBody)" stroke="rgba(212,175,55,0.28)" stroke-width="1" />
+        <!-- Illuminated Arched Palace Windows -->
+        <g fill="url(#windowGlow)">
+          <rect x="310" y="84" width="14" height="26" rx="7" />
+          <rect x="355" y="84" width="14" height="26" rx="7" />
+          <rect x="400" y="84" width="14" height="26" rx="7" />
+          <rect x="560" y="66" width="18" height="36" rx="9" />
+          <rect x="615" y="62" width="18" height="40" rx="9" />
+          <rect x="670" y="58" width="20" height="44" rx="10" />
+          <rect x="750" y="58" width="20" height="44" rx="10" />
+          <rect x="805" y="62" width="18" height="40" rx="9" />
+          <rect x="860" y="66" width="18" height="36" rx="9" />
+          <rect x="1025" y="84" width="14" height="26" rx="7" />
+          <rect x="1070" y="84" width="14" height="26" rx="7" />
+          <rect x="1115" y="84" width="14" height="26" rx="7" />
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN INTERACTIVE WORKSPACE
+  ======================================================================== -->
+  <main id="workspace-anchor" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="sticky top-3 z-30 masquerade-glass p-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" data-tab="profile" onclick="switchTab('profile')"
+          class="nav-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition">
+          Моя анкета
+        </button>
+        <button type="button" data-tab="discover" onclick="switchTab('discover')"
+          class="nav-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition">
+          Поиск пары
+        </button>
+        <button type="button" data-tab="likes" onclick="switchTab('likes')"
+          class="nav-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition flex items-center gap-1.5">
+          <span>Симпатии</span>
+          <span id="badge-likes" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-[#7A1626] text-white font-semibold">0</span>
+        </button>
+        <button type="button" data-tab="matches" onclick="switchTab('matches')"
+          class="nav-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition flex items-center gap-1.5">
+          <span>Мои пары</span>
+          <span id="badge-matches" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-[#D4AF37] text-[#050608] font-bold">0</span>
+        </button>
+        <button type="button" data-tab="secrets" onclick="switchTab('secrets')"
+          class="nav-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition">
+          Стена тайн & Коронация
+        </button>
+        <button type="button" data-tab="ticket" onclick="switchTab('ticket')"
+          class="nav-tab-btn px-3.5 sm:px-5 py-2.5 rounded-xl text-[11px] uppercase tracking-[0.16em] whitespace-nowrap transition">
+          VIP-билет & Статистика
+        </button>
+      </div>
+
+      <button type="button" onclick="manualSyncFromCloud()" title="Обновить данные из базы"
+        class="px-3 py-2 rounded-xl border border-[#D4AF37]/30 text-[#F3E5AB] text-[11px] hover:bg-[#D4AF37]/10 transition shrink-0">
+        ↻ Обновить
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         TAB 1: REGISTRATION & PROFILE EDITOR (NO FAKE ACCOUNTS)
+    ====================================================================== -->
+    <section id="section-profile" class="tab-section fade-in-up">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left: Registration Form -->
+        <div class="lg:col-span-7 masquerade-glass filigree-corners p-6 sm:p-8">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-6">
+            <div>
+              <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Реестр гостей бала</div>
+              <h2 class="font-editorial text-3xl text-white mt-1">Анкета участника Haunted Winter</h2>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs text-[#8E96A8] bg-[#07090E] px-3.5 py-2 rounded-xl border border-[#D4AF37]/20">
+              <input type="checkbox" id="f-sleep-mode" onchange="toggleSleepMode(this.checked)" class="accent-[#D4AF37]" />
+              <span>Спящий режим</span>
+            </label>
+          </div>
+
+          <form id="profile-form" onsubmit="submitProfileForm(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">ФИО или Имя *</label>
+                <input type="text" id="f-name" required oninput="updateLiveProfilePreview()"
+                  placeholder="Например: Амир Сериков" class="w-full px-4 py-3 text-sm luxury-input" />
+              </div>
+              <div>
+                <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">Возраст *</label>
+                <input type="number" id="f-age" min="16" max="35" value="19" required oninput="updateLiveProfilePreview()"
+                  class="w-full px-4 py-3 text-sm luxury-input" />
+              </div>
+            </div>
+
+            <!-- Gender & Preference -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">Ваш пол *</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="f-gender" value="male" checked onchange="updateLiveProfilePreview()" class="peer hidden" />
+                    <div class="py-2.5 text-center text-xs rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/10 transition">
+                      Парень
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="f-gender" value="female" onchange="updateLiveProfilePreview()" class="peer hidden" />
+                    <div class="py-2.5 text-center text-xs rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/10 transition">
+                      Девушка
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">Кого ищу на бал *</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="f-looking" value="female" checked class="peer hidden" />
+                    <div class="py-2.5 text-center text-xs rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/10 transition">
+                      Девушку
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="f-looking" value="male" class="peer hidden" />
+                    <div class="py-2.5 text-center text-xs rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/10 transition">
+                      Парня
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="f-looking" value="all" class="peer hidden" />
+                    <div class="py-2.5 text-center text-xs rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/10 transition">
+                      Всех
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Institution & School -->
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">Учебное заведение *</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="f-inst" value="kazgasa" checked onchange="toggleFormInstitution()" class="peer hidden" />
+                  <div class="py-3 text-center text-xs tracking-wider uppercase rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/12 transition">
+                    КазГАСА
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="f-inst" value="external" onchange="toggleFormInstitution()" class="peer hidden" />
+                  <div class="py-3 text-center text-xs tracking-wider uppercase rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/12 transition">
+                    Другой вуз
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- KazGASA School Selector -->
+            <div id="kazgasa-school-block">
+              <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">Школа КазГАСА *</label>
+              <div class="grid grid-cols-4 gap-2.5">
+                <label class="cursor-pointer">
+                  <input type="radio" name="f-school" value="ШИ" checked onchange="updateLiveProfilePreview()" class="peer hidden" />
+                  <div class="py-2.5 text-center text-xs font-semibold rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/15 transition">
+                    ШИ
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="f-school" value="ШД" onchange="updateLiveProfilePreview()" class="peer hidden" />
+                  <div class="py-2.5 text-center text-xs font-semibold rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/15 transition">
+                    ШД
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="f-school" value="ШС" onchange="updateLiveProfilePreview()" class="peer hidden" />
+                  <div class="py-2.5 text-center text-xs font-semibold rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/15 transition">
+                    ШС
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="f-school" value="ША" onchange="updateLiveProfilePreview()" class="peer hidden" />
+                  <div class="py-2.5 text-center text-xs font-semibold rounded-xl border border-[#D4AF37]/25 bg-[#07090E] text-[#8E96A8] peer-checked:border-[#D4AF37] peer-checked:text-[#F3E5AB] peer-checked:bg-[#D4AF37]/15 transition">
+                    ША
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- External University Name -->
+            <div id="external-uni-block" class="hidden">
+              <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">Название вашего вуза *</label>
+              <input type="text" id="f-ext-uni" oninput="updateLiveProfilePreview()"
+                placeholder="Например: КБТУ, КазНУ, КИМЭП, Satbayev University" class="w-full px-4 py-3 text-sm luxury-input" />
+              <p class="text-[11px] text-[#8E96A8] mt-1.5">
+                Гостям из других вузов в поиске открываются только студенты КазГАСА.
+              </p>
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">Группа / Курс *</label>
+              <input type="text" id="f-group" required oninput="updateLiveProfilePreview()"
+                placeholder="Например: Арх-23-2 или 2 курс" class="w-full px-4 py-3 text-sm luxury-input" />
+            </div>
+
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">О себе и настроении на бал *</label>
+              <textarea id="f-bio" rows="3" required oninput="updateLiveProfilePreview()"
+                placeholder="Расскажите коротко о себе, своём образе на вечер или кого хотите пригласить на первый вальс..."
+                class="w-full px-4 py-3 text-sm luxury-input resize-none"></textarea>
+            </div>
+
+            <!-- Interest Chips -->
+            <div>
+              <label class="block text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase mb-2">Интересы на вечер (до 5 тегов)</label>
+              <div id="form-tag-chips" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Photos: 1st Primary (Current), 2nd Secondary (Childhood) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-[#07090E]/90 border border-[#D4AF37]/30">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] tracking-[0.2em] text-[#F3E5AB] uppercase font-semibold">1. Фото сейчас *</span>
+                  <span class="text-[9px] text-[#D4AF37] uppercase">Главное фото</span>
+                </div>
+                <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#0E111A] border border-dashed border-[#D4AF37]/35 flex items-center justify-center mb-3">
+                  <img id="preview-primary-img" src="" alt="Главное фото" class="hidden w-full h-full object-cover" />
+                  <div id="preview-primary-placeholder" class="text-center px-4">
+                    <div class="text-2xl text-[#D4AF37] mb-1">+</div>
+                    <div class="text-[11px] text-[#8E96A8]">Загрузите ваш актуальный портрет</div>
+                  </div>
+                </div>
+                <label class="block w-full py-2.5 text-center text-[11px] btn-royal-outline cursor-pointer">
+                  Выбрать фото сейчас
+                  <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'primary')" class="hidden" />
+                </label>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-[#07090E]/90 border border-[#D4AF37]/20">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase font-semibold">2. Детское фото</span>
+                  <span class="text-[9px] text-[#8E96A8] uppercase">Второй слайд</span>
+                </div>
+                <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#0E111A] border border-dashed border-[#D4AF37]/25 flex items-center justify-center mb-3">
+                  <img id="preview-child-img" src="" alt="Детское фото" class="hidden w-full h-full object-cover childhood-sepia" />
+                  <div id="preview-child-placeholder" class="text-center px-4">
+                    <div class="text-2xl text-[#D4AF37]/70 mb-1">✦</div>
+                    <div class="text-[11px] text-[#8E96A8]">Архивный детский кадр для Stories-карточки</div>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <label class="flex-1 py-2.5 text-center text-[11px] btn-royal-outline cursor-pointer">
+                    Загрузить детское
+                    <input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'child')" class="hidden" />
+                  </label>
+                  <button type="button" id="clear-child-btn" onclick="clearChildPhoto()"
+                    class="hidden px-3 py-2.5 rounded-xl border border-red-500/30 text-red-300 text-xs" title="Удалить детское фото">
+                    ✕
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Private Contacts (Unlocked ONLY on Mutual Match) -->
+            <div class="p-4 rounded-2xl bg-[#7A1626]/15 border border-[#D4AF37]/30 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] tracking-[0.24em] text-[#F3E5AB] uppercase font-semibold">
+                  Приватные контакты для пары
+                </span>
+                <span class="text-[10px] text-[#D4AF37]">Скрыты в общей ленте</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[10px] text-[#8E96A8] uppercase mb-1">WhatsApp номер *</label>
+                  <input type="tel" id="f-whatsapp" required placeholder="+7 707 000 00 00"
+                    class="w-full px-3.5 py-2.5 text-sm luxury-input" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-[#8E96A8] uppercase mb-1">Instagram аккаунт *</label>
+                  <input type="text" id="f-instagram" required placeholder="@username"
+                    class="w-full px-3.5 py-2.5 text-sm luxury-input" />
+                </div>
+              </div>
+              <p class="text-[11px] text-[#8E96A8]">
+                Ваш WhatsApp и Instagram откроются человеку только в том случае, если вы оба поставите друг другу взаимный лайк.
+              </p>
+            </div>
+
+            <button type="submit" id="submit-profile-btn" class="w-full py-4 text-xs btn-royal-gold">
+              Сохранить анкету и войти в зал бала
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Live Stories Card Preview -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+          <div class="text-center">
+            <span class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Предпросмотр вашей карточки</span>
+          </div>
+
+          <div class="masquerade-glass overflow-hidden max-w-sm mx-auto border border-[#D4AF37]/40 shadow-2xl">
+            <div class="relative aspect-[3/4] bg-[#090B10] select-none">
+              <!-- Stories Progress Bars -->
+              <div class="absolute top-3 inset-x-3 z-20 flex gap-1.5">
+                <div class="h-1 flex-1 rounded-full bg-white/30 overflow-hidden">
+                  <div id="prev-bar-0" class="h-full bg-[#F3E5AB] w-full transition-all"></div>
+                </div>
+                <div id="prev-bar-1-wrap" class="hidden h-1 flex-1 rounded-full bg-white/30 overflow-hidden">
+                  <div id="prev-bar-1" class="h-full bg-[#F3E5AB] w-0 transition-all"></div>
+                </div>
+              </div>
+
+              <img id="live-card-photo" src="" alt="Предпросмотр"
+                class="hidden w-full h-full object-cover transition-all duration-300" />
+              <div id="live-card-empty" class="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-16 h-16 rounded-full border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] text-xl mb-3">
+                  ✦
+                </div>
+                <div class="font-editorial text-xl text-[#F3E5AB]">Ваш портрет появится здесь</div>
+                <p class="text-xs text-[#8E96A8] mt-1">Загрузите «Фото сейчас» слева, чтобы увидеть карточку</p>
+              </div>
+
+              <!-- Left/Right Tap Zones -->
+              <div onclick="switchPreviewSlide(0)" class="absolute inset-y-0 left-0 w-1/2 z-10 cursor-pointer"></div>
+              <div onclick="switchPreviewSlide(1)" class="absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer"></div>
+
+              <div class="absolute top-7 right-3 z-20 px-2.5 py-1 rounded-full bg-black/65 border border-[#D4AF37]/40 text-[9px] tracking-[0.18em] text-[#F3E5AB] uppercase">
+                <span id="live-card-slide-badge">Сейчас</span>
+              </div>
+
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050608] via-[#050608]/85 to-transparent p-5 pt-16">
+                <div class="inline-block px-2.5 py-0.5 rounded-md bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[10px] text-[#F3E5AB] tracking-wider uppercase mb-1.5">
+                  <span id="live-card-badge">КазГАСА • ШИ</span>
+                </div>
+                <h3 class="font-editorial text-2xl text-white font-semibold">
+                  <span id="live-card-name">Имя Фамилия</span>, <span id="live-card-age">19</span>
+                </h3>
+                <div id="live-card-group" class="text-xs text-[#D4AF37] mt-0.5">Группа не указана</div>
+                <p id="live-card-bio" class="text-xs text-[#D6DCE8] mt-2 line-clamp-3">
+                  Ваше описание появится здесь...
+                </p>
+                <div id="live-card-tags" class="flex flex-wrap gap-1.5 mt-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 2: STORIES DUAL-PHOTO MATCHMAKING DECK
+    ====================================================================== -->
+    <section id="section-discover" class="tab-section hidden fade-in-up space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Закрытый зал знакомств</div>
+          <h2 class="font-editorial text-3xl text-white">Выбор пары на Зимний бал</h2>
+        </div>
+
+        <!-- Audience Filter Pills -->
+        <div id="discover-filters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="ALL" onclick="setDiscoverFilter('ALL')"
+            class="filter-pill px-3.5 py-2 rounded-xl text-[11px] uppercase tracking-wider border border-[#D4AF37]/30 transition">
+            Все гости
+          </button>
+          <button type="button" data-filter="KAZGASA" onclick="setDiscoverFilter('KAZGASA')"
+            class="filter-pill px-3.5 py-2 rounded-xl text-[11px] uppercase tracking-wider border border-[#D4AF37]/30 transition">
+            Весь КазГАСА
+          </button>
+          <button type="button" data-filter="ШИ" onclick="setDiscoverFilter('ШИ')"
+            class="filter-pill px-3.5 py-2 rounded-xl text-[11px] uppercase tracking-wider border border-[#D4AF37]/30 transition">
+            ШИ
+          </button>
+          <button type="button" data-filter="ШД" onclick="setDiscoverFilter('ШД')"
+            class="filter-pill px-3.5 py-2 rounded-xl text-[11px] uppercase tracking-wider border border-[#D4AF37]/30 transition">
+            ШД
+          </button>
+          <button type="button" data-filter="ШС" onclick="setDiscoverFilter('ШС')"
+            class="filter-pill px-3.5 py-2 rounded-xl text-[11px] uppercase tracking-wider border border-[#D4AF37]/30 transition">
+            ШС
+          </button>
+          <button type="button" data-filter="ША" onclick="setDiscoverFilter('ША')"
+            class="filter-pill px-3.5 py-2 rounded-xl text-[11px] uppercase tracking-wider border border-[#D4AF37]/30 transition">
+            ША
+          </button>
+          <button type="button" id="filter-external-btn" data-filter="EXTERNAL" onclick="setDiscoverFilter('EXTERNAL')"
+            class="filter-pill px-3.5 py-2 rounded-xl text-[11px] uppercase tracking-wider border border-[#D4AF37]/30 transition">
+            Другие вузы
+          </button>
+        </div>
+      </div>
+
+      <div id="external-rule-banner" class="hidden p-3.5 rounded-xl bg-[#7A1626]/20 border border-[#D4AF37]/35 text-xs text-[#F3E5AB]">
+        ✦ Для гостей из других вузов действует правило бала: в поиске отображаются только студенты КазГАСА.
+      </div>
+
+      <!-- Swipe Deck Mount -->
+      <div id="swipe-deck-mount" class="max-w-md mx-auto"></div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: INCOMING LIKES ("СИМПАТИИ")
+    ====================================================================== -->
+    <section id="section-likes" class="tab-section hidden fade-in-up space-y-6">
+      <div>
+        <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Тайные знаки внимания</div>
+        <h2 class="font-editorial text-3xl text-white">Кто выбрал вас для бала</h2>
+      </div>
+      <div id="likes-grid-mount" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 4: MUTUAL MATCHES & UNLOCKED CONTACTS ("МОИ ПАРЫ")
+    ====================================================================== -->
+    <section id="section-matches" class="tab-section hidden fade-in-up space-y-6">
+      <div>
+        <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Взаимный выбор</div>
+        <h2 class="font-editorial text-3xl text-white">Ваши пары и покупка билетов</h2>
+      </div>
+      <div id="matches-grid-mount" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 5: WHISPERING WALL & CORONATION VOTING ("СТЕНА ТАЙН & КОРОНАЦИЯ")
+    ====================================================================== -->
+    <section id="section-secrets" class="tab-section hidden fade-in-up space-y-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Whispering Wall -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Сургучная почта вечера</div>
+            <h2 class="font-editorial text-3xl text-white">Стена тайн Haunted Winter</h2>
+          </div>
+
+          <form onsubmit="publishSecretWhisper(event)" class="masquerade-glass p-5 space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase mb-1">Кому послание</label>
+                <select id="secret-target" class="w-full px-3.5 py-2.5 text-xs luxury-input">
+                  <option value="Всему залу бала">Всему залу бала</option>
+                  <option value="Школе ШИ">Школе ШИ</option>
+                  <option value="Школе ШД">Школе ШД</option>
+                  <option value="Школе ШС">Школе ШС</option>
+                  <option value="Школе ША">Школе ША</option>
+                  <option value="Тайному незнакомцу / незнакомке">Тайному незнакомцу / незнакомке</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase mb-1">Подпись (необязательно)</label>
+                <input type="text" id="secret-signature" placeholder="Анонимно или псевдоним"
+                  class="w-full px-3.5 py-2.5 text-xs luxury-input" />
+              </div>
+            </div>
+            <textarea id="secret-text" rows="2" required
+              placeholder="Оставьте анонимный комплимент, признание или интригу к вечеру 8 декабря..."
+              class="w-full px-3.5 py-2.5 text-sm luxury-input resize-none"></textarea>
+            <button type="submit" class="px-6 py-3 text-[11px] btn-crimson-seal">
+              Запечатать сургучом и отправить
+            </button>
+          </form>
+
+          <div id="secrets-list-mount" class="space-y-3.5"></div>
+        </div>
+
+        <!-- Coronation Voting ("Пара вечера") -->
+        <div class="lg:col-span-5 space-y-5">
+          <div>
+            <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Королевский титул</div>
+            <h2 class="font-editorial text-3xl text-white">Голосование: Пара вечера</h2>
+            <p class="text-xs text-[#8E96A8] mt-1">
+              Все подтверждённые взаимные пары гостей автоматически участвуют в голосовании.
+            </p>
+          </div>
+
+          <div id="crown-voting-mount" class="space-y-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 6: 3D VIP GUEST PASS & LIVE ANALYTICS
+    ====================================================================== -->
+    <section id="section-ticket" class="tab-section hidden fade-in-up space-y-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- 3D Holographic VIP Pass -->
+        <div class="lg:col-span-5">
+          <div id="vip-pass-card" class="vip-pass-card filigree-corners p-7 space-y-6 select-none">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">VIP Invitation Pass</span>
+              <span class="font-crest text-xs text-[#F3E5AB]">№ <span id="vip-pass-number">2026-000</span></span>
+            </div>
+
+            <div>
+              <div class="font-crest text-2xl sm:text-3xl foil-title font-bold tracking-wider">HAUNTED WINTER</div>
+              <div class="text-[11px] tracking-[0.22em] text-[#8E96A8] uppercase mt-1">
+                Зимний бал КазГАСА • Алматы
+              </div>
+            </div>
+
+            <div class="py-4 border-y border-[#D4AF37]/25 space-y-2">
+              <div class="text-[10px] tracking-[0.22em] text-[#8E96A8] uppercase">Владелец приглашения</div>
+              <div id="vip-pass-name" class="font-editorial text-2xl text-white">Гость бала (заполните анкету)</div>
+              <div id="vip-pass-school" class="text-xs text-[#D4AF37]">КазГАСА • Дворец «Бақшасарай»</div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] text-[#E8ECF2]">
+              <div>
+                <div class="text-[9px] text-[#8E96A8] uppercase">Дата и время</div>
+                <div>08.12.2026 • 17:00</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[9px] text-[#8E96A8] uppercase">Локация</div>
+                <div>Тимирязева, 42</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Event Statistics -->
+        <div class="lg:col-span-7 masquerade-glass p-6 sm:p-8 space-y-6">
+          <div>
+            <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Аналитика в реальном времени</div>
+            <h3 class="font-editorial text-3xl text-white mt-1">Пульс Зимнего бала 2026</h3>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
+              <div id="stat-total-guests" class="font-crest text-2xl sm:text-3xl text-[#F3E5AB] font-bold">0</div>
+              <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Всего гостей</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
+              <div id="stat-kazgasa-guests" class="font-crest text-2xl sm:text-3xl text-[#D4AF37] font-bold">0</div>
+              <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Из КазГАСА</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
+              <div id="stat-external-guests" class="font-crest text-2xl sm:text-3xl text-[#E8ECF2] font-bold">0</div>
+              <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Другие вузы</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
+              <div id="stat-total-pairs" class="font-crest text-2xl sm:text-3xl text-rose-400 font-bold">0</div>
+              <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Создано пар</div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Активность школ КазГАСА</div>
+            <div id="school-bars-mount" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         DRESS CODE, EVENING PROGRAM & OFFICIAL STUDENT DEANS
+    ====================================================================== -->
+    <section class="masquerade-glass filigree-corners p-6 sm:p-10 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D4AF37]/20 pb-6">
+        <div>
+          <div class="text-[10px] tracking-[0.34em] text-[#D4AF37] uppercase">Официальный путеводитель вечера</div>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-white mt-1">Дресс-код, программа и билеты</h2>
+        </div>
+        <a href="https://2gis.kz/almaty/search/%D0%91%D0%B0%D0%BA%D1%88%D0%B0%D1%81%D0%B0%D1%80%D0%B0%D0%B9%20%D0%A2%D0%B8%D0%BC%D0%B8%D1%80%D1%8F%D0%B7%D0%B5%D0%B2%D0%B0%2042"
+          target="_blank" rel="noopener"
+          class="px-5 py-3 text-[11px] btn-royal-outline inline-flex items-center justify-center gap-2">
+          <span>Открыть «Бақшасарай» в 2ГИС</span>
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Dress Code Palette -->
+        <div class="p-5 rounded-2xl bg-[#07090E]/90 border border-[#D4AF37]/20 space-y-4">
+          <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Royal Black-Tie Дресс-код</div>
+          <p class="text-xs text-[#8E96A8] leading-relaxed">
+            Вечерние платья в пол, смокинги и классические костюмы в благородной палитре зимней ночи:
+          </p>
+          <div class="grid grid-cols-3 gap-2.5 pt-1">
+            <div class="p-3 rounded-xl bg-[#050608] border border-white/15 text-center">
+              <div class="w-7 h-7 rounded-full mx-auto bg-[#0B0D12] border border-[#D4AF37]/40 mb-1.5"></div>
+              <div class="text-[10px] text-[#E8ECF2]">Чёрный бархат</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#050608] border border-white/15 text-center">
+              <div class="w-7 h-7 rounded-full mx-auto bg-gradient-to-br from-white to-[#9AA2B2] mb-1.5"></div>
+              <div class="text-[10px] text-[#E8ECF2]">Серебро</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#050608] border border-white/15 text-center">
+              <div class="w-7 h-7 rounded-full mx-auto bg-gradient-to-br from-[#F3E5AB] to-[#B88F28] mb-1.5"></div>
+              <div class="text-[10px] text-[#E8ECF2]">Шампань</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Evening Schedule -->
+        <div class="p-5 rounded-2xl bg-[#07090E]/90 border border-[#D4AF37]/20 space-y-3.5">
+          <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Тайминг 8 декабря 2026</div>
+          <div class="space-y-3 text-xs">
+            <div class="flex items-start gap-3">
+              <span class="font-crest text-[#F3E5AB] font-bold">17:00</span>
+              <span class="text-[#D6DCE8]">Сбор гостей во дворце «Бақшасарай», красная дорожка и сказочные фотозоны</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="font-crest text-[#F3E5AB] font-bold">18:30</span>
+              <span class="text-[#D6DCE8]">Торжественное открытие бала и Первый зимний вальс</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="font-crest text-[#F3E5AB] font-bold">21:00</span>
+              <span class="text-[#D6DCE8]">Мистическое шоу, музыкальные выступления и коронация «Пары вечера»</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Deans Direct Ticket Purchase -->
+        <div class="p-5 rounded-2xl bg-[#07090E]/90 border border-[#D4AF37]/25 space-y-3">
+          <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Приобретение билетов (WhatsApp)</div>
+          <p class="text-[11px] text-[#8E96A8]">
+            Каждый студент приобретает билет у студдекана своей школы:
+          </p>
+          <div id="deans-list-mount" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ORGANIZER MODERATION CONSOLE (UNLOCKED ONLY VIA MASTER KEY)
+    ====================================================================== -->
+    <section id="section-admin" class="hidden masquerade-glass filigree-corners p-6 sm:p-8 space-y-6 border border-red-500/40">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-[10px] tracking-[0.3em] text-rose-400 uppercase">Оргкомитет Haunted Winter</div>
+          <h2 class="font-editorial text-3xl text-white">Панель модерации участников</h2>
+        </div>
+        <button type="button" onclick="lockAdminConsole()" class="px-4 py-2 text-xs btn-royal-outline">
+          Закрыть консоль
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-[#D4AF37]/25 text-[10px] uppercase tracking-wider text-[#D4AF37]">
+              <th class="py-3 px-3">Гость</th>
+              <th class="py-3 px-3">Вуз / Школа</th>
+              <th class="py-3 px-3">Контакты</th>
+              <th class="py-3 px-3">Статус</th>
+              <th class="py-3 px-3 text-right">Действия</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body" class="divide-y divide-white/10"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER & DESIGNER ATTRIBUTION
+  ======================================================================== -->
+  <footer class="relative z-10 border-t border-[#D4AF37]/20 mt-14 py-10 px-4 text-center space-y-4 bg-[#040507]">
+    <div class="font-crest text-sm tracking-[0.32em] text-[#F3E5AB]">HAUNTED WINTER • 2026</div>
+    <p class="text-xs text-[#8E96A8]">
+      Торжественный дворец «Бақшасарай», ул. Тимирязева, 42, Атакент, Алматы •
+      <a href="https://instagram.com/haunted.winter.kazgasa" target="_blank" rel="noopener" class="text-[#D4AF37] hover:underline">
+        @haunted.winter.kazgasa
+      </a>
+    </p>
+    <div class="pt-2 flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#8E96A8]">
+      <span class="px-3.5 py-1.5 rounded-full bg-[#0B0D12] border border-[#D4AF37]/25 text-[#D6DCE8]">
+        Platform Architecture & Luxury Digital Experience by <span class="text-[#F3E5AB] font-medium">KazGASA Dev & Media Team</span>
+      </span>
+      <button type="button" onclick="openAdminGateModal()"
+        class="px-3.5 py-1.5 rounded-full bg-[#0B0D12] border border-white/10 text-[#687082] hover:text-[#D4AF37] hover:border-[#D4AF37]/30 transition">
+        Для организаторов
+      </button>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       MODAL 1: LIKE WITH PERSONAL NOTE
+  ======================================================================== -->
+  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="masquerade-glass filigree-corners max-w-md w-full p-6 space-y-4">
+      <div class="text-[10px] tracking-[0.28em] text-[#D4AF37] uppercase">Личное приглашение</div>
+      <h3 class="font-editorial text-2xl text-white">Письмо для <span id="note-target-name" class="text-[#F3E5AB]">гостя</span></h3>
+      <textarea id="note-modal-input" rows="3"
+        placeholder="Напишите красивое приглашение на вальс или комплимент к образу..."
+        class="w-full px-4 py-3 text-sm luxury-input resize-none"></textarea>
+      <div class="flex gap-3">
+        <button type="button" onclick="closeNoteModal()" class="flex-1 py-3 text-xs btn-royal-outline">Отмена</button>
+        <button type="button" onclick="confirmLikeWithNote()" class="flex-1 py-3 text-xs btn-royal-gold">Отправить лайк</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: MUTUAL MATCH CELEBRATION & UNLOCKED CONTACTS + DEAN WHATSAPP
+  ======================================================================== -->
+  <div id="match-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-lg p-4">
+    <div class="masquerade-glass filigree-corners max-w-lg w-full p-6 sm:p-8 text-center space-y-5 border border-[#D4AF37]/60">
+      <div class="text-[10px] tracking-[0.36em] text-[#D4AF37] uppercase">Взаимная симпатия на балу</div>
+      <h3 class="font-crest text-3xl foil-title font-bold">IT’S A ROYAL MATCH</h3>
+      <p id="match-subtitle" class="font-editorial italic text-xl text-[#E8ECF2]">
+        Вы и ваш партнёр выбрали друг друга для Haunted Winter!
+      </p>
+
+      <div class="flex items-center justify-center gap-4 py-2">
+        <img id="match-my-photo" src="" alt="Вы" class="w-24 h-28 object-cover rounded-2xl border-2 border-[#D4AF37]" />
+        <div class="w-10 h-10 rounded-full bg-[#7A1626] border border-[#F3E5AB]/50 flex items-center justify-center text-[#F3E5AB]">
+          ✦
+        </div>
+        <img id="match-partner-photo" src="" alt="Пара" class="w-24 h-28 object-cover rounded-2xl border-2 border-[#D4AF37]" />
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/30 space-y-2.5 text-left">
+        <div class="text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase text-center">Контакты пары открыты</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a id="match-wa-link" href="#" target="_blank" rel="noopener"
+            class="py-3 px-4 rounded-xl bg-emerald-600/20 border border-emerald-400/40 text-emerald-200 text-xs font-medium text-center hover:bg-emerald-600/30 transition">
+            Написать в WhatsApp ↗
+          </a>
+          <a id="match-ig-link" href="#" target="_blank" rel="noopener"
+            class="py-3 px-4 rounded-xl bg-pink-600/20 border border-pink-400/40 text-pink-200 text-xs font-medium text-center hover:bg-pink-600/30 transition">
+            Открыть Instagram ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-[#7A1626]/20 border border-[#D4AF37]/35 space-y-2">
+        <div class="text-[10px] tracking-[0.2em] text-[#F3E5AB] uppercase">Следующий шаг — билеты на бал</div>
+        <p id="match-dean-caption" class="text-xs text-[#D6DCE8]">
+          Оформите билеты у ответственного студдекана:
+        </p>
+        <a id="match-dean-wa-link" href="#" target="_blank" rel="noopener"
+          class="block w-full py-3.5 text-xs btn-royal-gold">
+          Купить билеты у студдекана в WhatsApp
+        </a>
+      </div>
+
+      <button type="button" onclick="closeMatchModal()" class="w-full py-3 text-xs btn-royal-outline">
+        Продолжить просмотр гостей
+      </button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: ORGANIZER MASTER KEY GATEWAY
+  ======================================================================== -->
+  <div id="admin-gate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="masquerade-glass filigree-corners max-w-md w-full p-6 space-y-4">
+      <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Доступ оргкомитета</div>
+      <h3 class="font-editorial text-2xl text-white">Введите мастер-ключ модератора</h3>
+      <div class="relative">
+        <input type="password" id="admin-master-input" oninput="updateMasterKeyCounter(this.value)"
+          placeholder="Вставьте криптографический ключ доступа..."
+          class="w-full px-4 py-3 pr-16 text-xs font-mono luxury-input" />
+        <button type="button" onclick="toggleAdminKeyVisibility()"
+          class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-[#D4AF37] uppercase">
+          Показать
+        </button>
+      </div>
+      <div class="flex justify-between text-[10px] text-[#8E96A8]">
+        <span>Защищённый вход организаторов</span>
+        <span>Символов: <span id="admin-key-len">0</span></span>
+      </div>
+      <div class="flex gap-3">
+        <button type="button" onclick="closeAdminGateModal()" class="flex-1 py-3 text-xs btn-royal-outline">Отмена</button>
+        <button type="button" onclick="verifyAdminMasterKey()" class="flex-1 py-3 text-xs btn-royal-gold">Войти</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. LIVE SUPABASE CONFIGURATION (CONNECTED TO YOUR PROJECT)
+    // =========================================================================
+    const SUPABASE_URL = 'https://khuflwqlvjjcoyzzsikf.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_pfunqKXZuMGjkCADkoU0zQ_RomqMkO8';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const GUEST_ID_KEY = 'hw_2026_guest_id';
+    const SEEN_IDS_KEY = 'hw_2026_seen_ids';
+    const VOTED_KEY = 'hw_2026_voted_couple';
+    const MASTER_ADMIN_KEY = 'HAUNTED-WINTER-2026-KAZGASA-BAKSHASARAY-VIP-MASTER-KEY-0812';
+
+    const STUDENT_DEANS = {
+      'ШИ': { code: 'ШИ', name: 'Айгерім', phone: '+7 707 208 0325', wa: '77072080325' },
+      'ШД': { code: 'ШД', name: 'Алишер', phone: '+7 747 390 1639', wa: '77473901639' },
+      'ШС': { code: 'ШС', name: 'Еркебұлан', phone: '+7 778 852 5283', wa: '77788525283' },
+      'ША': { code: 'ША', name: 'Саяхат', phone: '+7 708 061 5141', wa: '77080615141' }
+    };
+
+    const INTEREST_TAGS = [
+      'Первый вальс',
+      'Фотосессия у дворца',
+      'Black-Tie стиль',
+      'Живая музыка',
+      'Ночной Алматы',
+      'Тайна маскарада',
+      'Кофе после бала',
+      'Танцы до утра'
+    ];
+
+    // =========================================================================
+    // 1. APPLICATION STATE (ZERO FAKE ACCOUNTS)
+    // =========================================================================
+    const state = {
+      activeTab: 'profile',
+      myGuestId: localStorage.getItem(GUEST_ID_KEY) || null,
+      user: null,
+      guests: [],
+      likes: [],
+      whispers: [],
+      votes: [],
+      seenIds: JSON.parse(localStorage.getItem(SEEN_IDS_KEY) || '[]'),
+      swipeHistory: [],
+      votedCoupleId: localStorage.getItem(VOTED_KEY) || null,
+      activeFilter: 'ALL',
+      photoSlide: 0,
+      previewSlide: 0,
+      draftTags: ['Первый вальс', 'Фотосессия у дворца'],
+      draftPrimary: null,
+      draftChild: null,
+      pendingNoteTarget: null,
+      adminUnlocked: false
+    };
+
+    // =========================================================================
+    // 2. TOAST & CLIPBOARD HELPERS
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-3');
+      }, 3200);
+    }
+
+    function copyTextSafe(text, label) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (e) {
+        showToast('Скопируйте ссылку из адресной строки');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyInviteLink() {
+      copyTextSafe(window.location.href, 'Ссылка-приглашение на Haunted Winter скопирована');
+    }
+
+    // =========================================================================
+    // 3. CLIENT-SIDE IMAGE COMPRESSION + SUPABASE STORAGE UPLOAD
+    // =========================================================================
+    function compressImageFile(file, maxWidth = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(event, slot) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        showToast('Обрабатываем портрет...');
+        const compressedDataUrl = await compressImageFile(file, 900, 0.82);
+        if (slot === 'primary') {
+          state.draftPrimary = compressedDataUrl;
+        } else {
+          state.draftChild = compressedDataUrl;
+        }
+        syncFormPhotoPreviews();
+        updateLiveProfilePreview();
+        showToast(slot === 'primary' ? 'Главное фото загружено' : 'Детское фото добавлено');
+      } catch (e) {
+        showToast('Не удалось прочитать изображение');
+      }
+    }
+
+    function clearChildPhoto() {
+      state.draftChild = null;
+      state.previewSlide = 0;
+      syncFormPhotoPreviews();
+      updateLiveProfilePreview();
+    }
+
+    async function uploadPhotoToSupabaseStorage(dataUrl, prefix) {
+      if (!dataUrl) return null;
+      if (!dataUrl.startsWith('data:image/')) return dataUrl;
+      try {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const fileName = `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.jpg`;
+        const { error } = await sb.storage.from('ball-photos').upload(fileName, blob, {
+          contentType: 'image/jpeg',
+          upsert: true
+        });
+        if (error) {
+          console.warn('Storage fallback to DataURL:', error.message);
+          return dataUrl;
+        }
+        const { data } = sb.storage.from('ball-photos').getPublicUrl(fileName);
+        return data?.publicUrl || dataUrl;
+      } catch (err) {
+        return dataUrl;
+      }
+    }
+
+    // =========================================================================
+    // 4. LIVE SUPABASE DATA SYNCHRONIZATION
+    // =========================================================================
+    async function syncAllFromSupabase(silent = true) {
+      const dot = document.getElementById('db-status-dot');
+      const label = document.getElementById('db-status-label');
+      try {
+        const [guestsRes, likesRes, whispersRes, votesRes] = await Promise.all([
+          sb.from('guests').select('*').order('created_at', { ascending: false }),
+          sb.from('likes').select('*').order('created_at', { ascending: false }),
+          sb.from('whispers').select('*').order('created_at', { ascending: false }),
+          sb.from('votes').select('*')
+        ]);
+
+        if (guestsRes.error) throw guestsRes.error;
+
+        state.guests = (guestsRes.data || []).map(g => ({
+          id: String(g.id),
+          createdAt: g.created_at,
+          name: g.name,
+          age: g.age,
+          gender: g.gender,
+          lookingFor: g.looking_for,
+          institution: g.institution,
+          school: g.school,
+          group: g.study_group,
+          bio: g.bio,
+          interests: Array.isArray(g.interests) ? g.interests : [],
+          primaryPhoto: g.primary_photo,
+          childhoodPhoto: g.childhood_photo || null,
+          whatsapp: g.whatsapp,
+          instagram: g.instagram,
+          status: g.status || 'Активен'
+        }));
+
+        state.likes = (likesRes.data || []).map(l => ({
+          id: String(l.id),
+          fromId: String(l.from_guest_id),
+          toId: String(l.to_guest_id),
+          note: l.note || '',
+          createdAt: l.created_at
+        }));
+
+        state.whispers = (whispersRes.data || []).map(w => ({
+          id: String(w.id),
+          target: w.target,
+          signature: w.signature,
+          text: w.text,
+          echoCount: w.echo_count || 1
+        }));
+
+        state.votes = (votesRes.data || []).map(v => ({
+          voterId: String(v.voter_guest_id),
+          coupleId: String(v.couple_id)
+        }));
+
+        if (state.myGuestId) {
+          const foundMe = state.guests.find(g => g.id === String(state.myGuestId));
+          if (foundMe) {
+            state.user = foundMe;
+          }
+        }
+
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        label.textContent = `База данных подключена • Live (${state.guests.length} гостей)`;
+
+        refreshAllViews();
+        if (!silent) showToast('Данные бала обновлены');
+      } catch (err) {
+        console.error('Supabase sync error:', err);
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = 'Проверка соединения с базой...';
+        if (!silent) showToast('Ошибка соединения с базой данных');
+      }
+    }
+
+    async function manualSyncFromCloud() {
+      await syncAllFromSupabase(false);
+    }
+
+    // =========================================================================
+    // 5. REGISTRATION & PROFILE MANAGEMENT
+    // =========================================================================
+    function renderInterestChips() {
+      const container = document.getElementById('form-tag-chips');
+      container.innerHTML = INTEREST_TAGS.map(tag => {
+        const active = state.draftTags.includes(tag);
+        return `
+          <button type="button" onclick="toggleDraftTag('${tag}')"
+            class="px-3 py-1.5 rounded-full text-[11px] border transition ${
+              active
+                ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#F3E5AB]'
+                : 'border-white/15 bg-[#07090E] text-[#8E96A8] hover:border-[#D4AF37]/40'
+            }">
+            ${active ? '✦ ' : ''}${tag}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleDraftTag(tag) {
+      if (state.draftTags.includes(tag)) {
+        state.draftTags = state.draftTags.filter(t => t !== tag);
+      } else {
+        if (state.draftTags.length >= 5) {
+          showToast('Можно выбрать до 5 интересов');
+          return;
+        }
+        state.draftTags.push(tag);
+      }
+      renderInterestChips();
+      updateLiveProfilePreview();
+    }
+
+    function toggleFormInstitution() {
+      const inst = document.querySelector('input[name="f-inst"]:checked').value;
+      document.getElementById('kazgasa-school-block').classList.toggle('hidden', inst !== 'kazgasa');
+      document.getElementById('external-uni-block').classList.toggle('hidden', inst !== 'external');
+      updateLiveProfilePreview();
+    }
+
+    function syncFormPhotoPreviews() {
+      const pImg = document.getElementById('preview-primary-img');
+      const pEmpty = document.getElementById('preview-primary-placeholder');
+      if (state.draftPrimary) {
+        pImg.src = state.draftPrimary;
+        pImg.classList.remove('hidden');
+        pEmpty.classList.add('hidden');
+      } else {
+        pImg.classList.add('hidden');
+        pEmpty.classList.remove('hidden');
+      }
+
+      const cImg = document.getElementById('preview-child-img');
+      const cEmpty = document.getElementById('preview-child-placeholder');
+      const clearBtn = document.getElementById('clear-child-btn');
+      if (state.draftChild) {
+        cImg.src = state.draftChild;
+        cImg.classList.remove('hidden');
+        cEmpty.classList.add('hidden');
+        clearBtn.classList.remove('hidden');
+      } else {
+        cImg.classList.add('hidden');
+        cEmpty.classList.remove('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    function switchPreviewSlide(idx) {
+      if (idx === 1 && !state.draftChild) return;
+      state.previewSlide = idx;
+      updateLiveProfilePreview();
+    }
+
+    function updateLiveProfilePreview() {
+      const name = document.getElementById('f-name').value.trim() || 'Имя Фамилия';
+      const age = document.getElementById('f-age').value || '19';
+      const inst = document.querySelector('input[name="f-inst"]:checked').value;
+      const school = inst === 'kazgasa'
+        ? document.querySelector('input[name="f-school"]:checked').value
+        : (document.getElementById('f-ext-uni').value.trim() || 'Другой вуз');
+      const group = document.getElementById('f-group').value.trim() || 'Группа не указана';
+      const bio = document.getElementById('f-bio').value.trim() || 'Ваше описание появится здесь...';
+
+      document.getElementById('live-card-name').textContent = name;
+      document.getElementById('live-card-age').textContent = age;
+      document.getElementById('live-card-badge').textContent = inst === 'kazgasa' ? `КазГАСА • ${school}` : school;
+      document.getElementById('live-card-group').textContent = group;
+      document.getElementById('live-card-bio').textContent = bio;
+
+      document.getElementById('live-card-tags').innerHTML = state.draftTags.map(t =>
+        `<span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-[#E8ECF2]">${t}</span>`
+      ).join('');
+
+      const hasChild = Boolean(state.draftChild);
+      document.getElementById('prev-bar-1-wrap').classList.toggle('hidden', !hasChild);
+      if (!hasChild) state.previewSlide = 0;
+
+      document.getElementById('prev-bar-0').style.width = state.previewSlide === 0 ? '100%' : '45%';
+      document.getElementById('prev-bar-1').style.width = state.previewSlide === 1 ? '100%' : '0%';
+      document.getElementById('live-card-slide-badge').textContent =
+        state.previewSlide === 1 ? 'В детстве • Архив' : 'Сейчас';
+
+      const photoEl = document.getElementById('live-card-photo');
+      const emptyEl = document.getElementById('live-card-empty');
+      const activeSrc = state.previewSlide === 1 && state.draftChild ? state.draftChild : state.draftPrimary;
+
+      if (activeSrc) {
+        photoEl.src = activeSrc;
+        photoEl.classList.remove('hidden');
+        photoEl.classList.toggle('childhood-sepia', state.previewSlide === 1);
+        emptyEl.classList.add('hidden');
+      } else {
+        photoEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+      }
+    }
+
+    function populateFormFromUser(u) {
+      if (!u) return;
+      document.getElementById('f-name').value = u.name;
+      document.getElementById('f-age').value = u.age;
+      const gRadio = document.querySelector(`input[name="f-gender"][value="${u.gender}"]`);
+      if (gRadio) gRadio.checked = true;
+      const lRadio = document.querySelector(`input[name="f-looking"][value="${u.lookingFor}"]`);
+      if (lRadio) lRadio.checked = true;
+      const iRadio = document.querySelector(`input[name="f-inst"][value="${u.institution}"]`);
+      if (iRadio) iRadio.checked = true;
+      toggleFormInstitution();
+      if (u.institution === 'kazgasa') {
+        const sRadio = document.querySelector(`input[name="f-school"][value="${u.school}"]`);
+        if (sRadio) sRadio.checked = true;
+      } else {
+        document.getElementById('f-ext-uni').value = u.school;
+      }
+      document.getElementById('f-group').value = u.group;
+      document.getElementById('f-bio').value = u.bio;
+      document.getElementById('f-whatsapp').value = u.whatsapp;
+      document.getElementById('f-instagram').value = u.instagram;
+      document.getElementById('f-sleep-mode').checked = u.status === 'Спящий';
+      state.draftTags = [...u.interests];
+      state.draftPrimary = u.primaryPhoto;
+      state.draftChild = u.childhoodPhoto;
+      renderInterestChips();
+      syncFormPhotoPreviews();
+      updateLiveProfilePreview();
+      document.getElementById('submit-profile-btn').textContent = 'Обновить анкету в базе бала';
+    }
+
+    async function toggleSleepMode(isSleeping) {
+      if (!state.user) return;
+      const newStatus = isSleeping ? 'Спящий' : 'Активен';
+      const { error } = await sb.from('guests').update({ status: newStatus }).eq('id', state.user.id);
+      if (!error) {
+        state.user.status = newStatus;
+        showToast(isSleeping ? 'Спящий режим включён: ваша анкета скрыта из поиска' : 'Анкета снова видна в поиске бала');
+        await syncAllFromSupabase(true);
+      }
+    }
+
+    async function submitProfileForm(event) {
+      event.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const age = parseInt(document.getElementById('f-age').value, 10) || 19;
+      const gender = document.querySelector('input[name="f-gender"]:checked').value;
+      const lookingFor = document.querySelector('input[name="f-looking"]:checked').value;
+      const institution = document.querySelector('input[name="f-inst"]:checked').value;
+      const school = institution === 'kazgasa'
+        ? document.querySelector('input[name="f-school"]:checked').value
+        : (document.getElementById('f-ext-uni').value.trim() || 'Другой вуз');
+      const group = document.getElementById('f-group').value.trim();
+      const bio = document.getElementById('f-bio').value.trim();
+      const whatsapp = document.getElementById('f-whatsapp').value.trim();
+      let instagram = document.getElementById('f-instagram').value.trim();
+      const isSleeping = document.getElementById('f-sleep-mode').checked;
+
+      if (!state.draftPrimary) {
+        showToast('Загрузите главное фото («Фото сейчас»)');
+        return;
+      }
+      if (!instagram.startsWith('@')) instagram = '@' + instagram;
+
+      const btn = document.getElementById('submit-profile-btn');
+      btn.disabled = true;
+      btn.textContent = 'Сохранение в базу данных...';
+
+      try {
+        const primaryUrl = await uploadPhotoToSupabaseStorage(state.draftPrimary, 'primary');
+        const childUrl = state.draftChild
+          ? await uploadPhotoToSupabaseStorage(state.draftChild, 'childhood')
+          : null;
+
+        const payload = {
+          name,
+          age,
+          gender,
+          looking_for: lookingFor,
+          institution,
+          school,
+          study_group: group,
+          bio,
+          interests: [...state.draftTags],
+          primary_photo: primaryUrl,
+          childhood_photo: childUrl,
+          whatsapp,
+          instagram,
+          status: state.user?.status === 'Забанен' ? 'Забанен' : (isSleeping ? 'Спящий' : 'Активен')
+        };
+
+        if (state.user?.id) {
+          const { error } = await sb.from('guests').update(payload).eq('id', state.user.id);
+          if (error) throw error;
+        } else {
+          const { data, error } = await sb.from('guests').insert(payload).select().single();
+          if (error) throw error;
+          state.myGuestId = String(data.id);
+          localStorage.setItem(GUEST_ID_KEY, state.myGuestId);
+        }
+
+        await syncAllFromSupabase(true);
+        showToast('Анкета сохранена! Добро пожаловать на Haunted Winter');
+        switchTab('discover');
+      } catch (err) {
+        console.error(err);
+        showToast('Ошибка при сохранении анкеты: ' + (err.message || 'проверьте сеть'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = state.user ? 'Обновить анкету в базе бала' : 'Сохранить анкету и войти в зал бала';
+      }
+    }
+
+    // =========================================================================
+    // 6. MATCHMAKING LOGIC, MUTUAL MATCHES & STUDENT DEAN ROUTING
+    // =========================================================================
+    function getMySentLikeIds() {
+      if (!state.myGuestId) return new Set();
+      return new Set(state.likes.filter(l => l.fromId === String(state.myGuestId)).map(l => l.toId));
+    }
+
+    function getIncomingLikesForMe() {
+      if (!state.myGuestId) return [];
+      const mySent = getMySentLikeIds();
+      const incoming = state.likes.filter(l => l.toId === String(state.myGuestId) && !mySent.has(l.fromId));
+      const uniqueBySender = new Map();
+      incoming.forEach(l => {
+        const sender = state.guests.find(g => g.id === l.fromId && g.status !== 'Забанен');
+        if (sender && !uniqueBySender.has(sender.id)) {
+          uniqueBySender.set(sender.id, { like: l, guest: sender });
+        }
+      });
+      return Array.from(uniqueBySender.values());
+    }
+
+    function getMyMutualMatches() {
+      if (!state.myGuestId) return [];
+      const mySent = getMySentLikeIds();
+      const incomingFromIds = new Set(
+        state.likes.filter(l => l.toId === String(state.myGuestId)).map(l => l.fromId)
+      );
+      const mutualIds = [...mySent].filter(id => incomingFromIds.has(id));
+      return mutualIds
+        .map(id => {
+          const partner = state.guests.find(g => g.id === id);
+          if (!partner) return null;
+          const theirLike = state.likes.find(l => l.fromId === id && l.toId === String(state.myGuestId));
+          return { partner, note: theirLike?.note || '' };
+        })
+        .filter(Boolean);
+    }
+
+    function getAllConfirmedPairsGlobally() {
+      const pairMap = new Map();
+      const guestById = new Map(state.guests.map(g => [g.id, g]));
+
+      state.likes.forEach(l1 => {
+        const reciprocal = state.likes.find(l2 => l2.fromId === l1.toId && l2.toId === l1.fromId);
+        if (!reciprocal) return;
+        const g1 = guestById.get(l1.fromId);
+        const g2 = guestById.get(l1.toId);
+        if (!g1 || !g2) return;
+        const sortedIds = [g1.id, g2.id].sort();
+        const key = sortedIds.join('__');
+        if (!pairMap.has(key)) {
+          const first = guestById.get(sortedIds[0]);
+          const second = guestById.get(sortedIds[1]);
+          pairMap.set(key, {
+            id: key,
+            guestA: first,
+            guestB: second,
+            title: `${first.name} & ${second.name}`
+          });
+        }
+      });
+      return Array.from(pairMap.values());
+    }
+
+    function resolveStudentDeanForPair(userA, userB) {
+      if (userA?.institution === 'kazgasa' && STUDENT_DEANS[userA.school]) {
+        return STUDENT_DEANS[userA.school];
+      }
+      if (userB?.institution === 'kazgasa' && STUDENT_DEANS[userB.school]) {
+        return STUDENT_DEANS[userB.school];
+      }
+      return STUDENT_DEANS['ШИ'];
+    }
+
+    function buildWhatsAppUrl(phoneRaw, messageText) {
+      const digits = String(phoneRaw || '').replace(/\D/g, '');
+      const normalized = digits.startsWith('8') && digits.length === 11
+        ? '7' + digits.slice(1)
+        : digits;
+      return `https://wa.me/${normalized}?text=${encodeURIComponent(messageText)}`;
+    }
+
+    function buildInstagramUrl(handleRaw) {
+      const clean = String(handleRaw || '').replace(/^@/, '').trim();
+      return `https://instagram.com/${clean}`;
+    }
+
+    function setDiscoverFilter(filterCode) {
+      state.activeFilter = filterCode;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const isAct = btn.dataset.filter === filterCode;
+        btn.classList.toggle('bg-[#D4AF37]/20', isAct);
+        btn.classList.toggle('text-[#F3E5AB]', isAct);
+        btn.classList.toggle('border-[#D4AF37]', isAct);
+        btn.classList.toggle('text-[#8E96A8]', !isAct);
+      });
+      renderDiscoverDeck();
+    }
+
+    function getVisibleCandidates() {
+      const mySent = getMySentLikeIds();
+      const isExternalUser = state.user?.institution === 'external';
+
+      document.getElementById('external-rule-banner').classList.toggle('hidden', !isExternalUser);
+      document.getElementById('filter-external-btn').classList.toggle('hidden', isExternalUser);
+
+      return state.guests.filter(g => {
+        if (state.myGuestId && g.id === String(state.myGuestId)) return false;
+        if (g.status === 'Забанен' || g.status === 'Спящий') return false;
+        if (state.seenIds.includes(g.id)) return false;
+        if (mySent.has(g.id)) return false;
+
+        // Gender preference filter
+        if (state.user && state.user.lookingFor !== 'all') {
+          if (g.gender !== state.user.lookingFor) return false;
+        }
+
+        // Strict rule: external university guests ONLY see KazGASA students
+        if (isExternalUser && g.institution !== 'kazgasa') return false;
+
+        if (state.activeFilter === 'KAZGASA' && g.institution !== 'kazgasa') return false;
+        if (state.activeFilter === 'EXTERNAL' && g.institution !== 'external') return false;
+        if (['ШИ', 'ШД', 'ШС', 'ША'].includes(state.activeFilter)) {
+          if (g.institution !== 'kazgasa' || g.school !== state.activeFilter) return false;
+        }
+        return true;
+      });
+    }
+
+    function switchCardPhotoSlide(idx) {
+      const list = getVisibleCandidates();
+      if (!list.length) return;
+      if (idx === 1 && !list[0].childhoodPhoto) return;
+      state.photoSlide = idx;
+      renderDiscoverDeck();
+    }
+
+    function renderDiscoverDeck() {
+      const mount = document.getElementById('swipe-deck-mount');
+      const list = getVisibleCandidates();
+
+      if (!list.length) {
+        mount.innerHTML = `
+          <div class="masquerade-glass filigree-corners p-8 sm:p-10 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 flex items-center justify-center text-xl text-[#F3E5AB]">
+              ✦
+            </div>
+            <h3 class="font-editorial text-2xl sm:text-3xl text-white">
+              Новых анкет по выбранному фильтру пока нет
+            </h3>
+            <p class="text-xs text-[#8E96A8] leading-relaxed">
+              Разошлите ссылку-приглашение в чаты школ КазГАСА или обновите список гостей — анкеты появляются в реальном времени.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button type="button" onclick="copyInviteLink()" class="px-5 py-3 text-[11px] btn-royal-gold">
+                Скопировать ссылку-приглашение
+              </button>
+              ${state.seenIds.length > 0 ? `
+                <button type="button" onclick="resetSeenCandidates()" class="px-5 py-3 text-[11px] btn-royal-outline">
+                  Показать пропущенных снова
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const candidate = list[0];
+      const hasChild = Boolean(candidate.childhoodPhoto);
+      if (!hasChild) state.photoSlide = 0;
+
+      const activeImg = state.photoSlide === 1 && hasChild
+        ? candidate.childhoodPhoto
+        : candidate.primaryPhoto;
+
+      const schoolLabel = candidate.institution === 'kazgasa'
+        ? `КазГАСА • ${candidate.school}`
+        : candidate.school;
+
+      mount.innerHTML = `
+        <div id="portrait-swipe-card" class="swipe-card-shell masquerade-glass overflow-hidden border border-[#D4AF37]/45 shadow-2xl">
+          <div class="relative aspect-[3/4] bg-[#080A0F] select-none">
+            <!-- Stories Bars -->
+            <div class="absolute top-3 inset-x-3 z-20 flex gap-1.5">
+              <div class="h-1 flex-1 rounded-full bg-white/30 overflow-hidden">
+                <div class="h-full bg-[#F3E5AB] transition-all" style="width:${state.photoSlide === 0 ? '100%' : '45%'}"></div>
+              </div>
+              ${hasChild ? `
+                <div class="h-1 flex-1 rounded-full bg-white/30 overflow-hidden">
+                  <div class="h-full bg-[#F3E5AB] transition-all" style="width:${state.photoSlide === 1 ? '100%' : '0%'}"></div>
+                </div>
+              ` : ''}
+            </div>
+
+            <img src="${activeImg}" alt="${candidate.name}"
+              class="w-full h-full object-cover ${state.photoSlide === 1 ? 'childhood-sepia' : ''}" />
+
+            <!-- Left / Right Photo Switch Zones -->
+            <div onclick="switchCardPhotoSlide(0)" class="absolute inset-y-0 left-0 w-1/2 z-10 cursor-pointer"></div>
+            <div onclick="switchCardPhotoSlide(1)" class="absolute inset-y-0 right-0 w-1/2 z-10 cursor-pointer"></div>
+
+            <div class="absolute top-7 right-3 z-20 px-2.5 py-1 rounded-full bg-black/65 border border-[#D4AF37]/40 text-[9px] tracking-[0.18em] text-[#F3E5AB] uppercase">
+              ${state.photoSlide === 1 ? 'В детстве • Архив' : 'Сейчас'}
+            </div>
+
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050608] via-[#050608]/88 to-transparent p-5 pt-20 pointer-events-none">
+              <div class="inline-block px-2.5 py-0.5 rounded-md bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[10px] text-[#F3E5AB] tracking-wider uppercase mb-1.5">
+                ${schoolLabel}
+              </div>
+              <h3 class="font-editorial text-3xl text-white font-semibold">
+                ${candidate.name}, ${candidate.age}
+              </h3>
+              <div class="text-xs text-[#D4AF37] mt-0.5">${candidate.group}</div>
+              <p class="text-xs text-[#D6DCE8] mt-2 leading-relaxed">${candidate.bio}</p>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                ${(candidate.interests || []).map(t =>
+                  `<span class="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] text-[#E8ECF2]">${t}</span>`
+                ).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Action Buttons -->
+          <div class="p-4 bg-[#07090E] border-t border-[#D4AF37]/20 flex items-center justify-center gap-3.5">
+            <button type="button" onclick="rewindLastCandidate()" title="Вернуть предыдущую анкету"
+              class="w-11 h-11 rounded-full border border-[#D4AF37]/30 text-[#D4AF37] hover:bg-[#D4AF37]/10 transition flex items-center justify-center text-sm">
+              ↺
+            </button>
+            <button type="button" onclick="handleCardDecision('skip')" title="Пропустить"
+              class="w-14 h-14 rounded-full border border-white/20 bg-white/5 text-[#8E96A8] hover:text-white hover:border-white/40 transition flex items-center justify-center text-xl">
+              ✕
+            </button>
+            <button type="button" onclick="openNoteModal()" title="Лайк с личным посланием"
+              class="w-12 h-12 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/15 text-[#F3E5AB] hover:bg-[#D4AF37]/25 transition flex items-center justify-center text-base">
+              ✉
+            </button>
+            <button type="button" onclick="handleCardDecision('like')" title="Пригласить на бал"
+              class="w-14 h-14 rounded-full bg-gradient-to-br from-[#F3E5AB] to-[#B88F28] text-[#050608] shadow-lg hover:scale-105 transition flex items-center justify-center text-xl font-bold">
+              ♥
+            </button>
+          </div>
+        </div>
+      `;
+
+      bindCardTiltAndSwipe();
+    }
+
+    function bindCardTiltAndSwipe() {
+      const card = document.getElementById('portrait-swipe-card');
+      if (!card) return;
+      let startX = 0;
+
+      card.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+      }, { passive: true });
+
+      card.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 65) {
+          handleCardDecision(diff > 0 ? 'like' : 'skip');
+        }
+      }, { passive: true });
+    }
+
+    function ensureRegisteredBeforeAction() {
+      if (!state.user) {
+        showToast('Сначала заполните вашу анкету гостя бала');
+        switchTab('profile');
+        return false;
+      }
+      return true;
+    }
+
+    function resetSeenCandidates() {
+      state.seenIds = [];
+      localStorage.setItem(SEEN_IDS_KEY, '[]');
+      renderDiscoverDeck();
+    }
+
+    function rewindLastCandidate() {
+      if (!state.swipeHistory.length) {
+        showToast('Нет анкет для возврата');
+        return;
+      }
+      const lastId = state.swipeHistory.pop();
+      state.seenIds = state.seenIds.filter(id => id !== lastId);
+      localStorage.setItem(SEEN_IDS_KEY, JSON.stringify(state.seenIds));
+      state.photoSlide = 0;
+      renderDiscoverDeck();
+    }
+
+    function openNoteModal() {
+      if (!ensureRegisteredBeforeAction()) return;
+      const list = getVisibleCandidates();
+      if (!list.length) return;
+      state.pendingNoteTarget = list[0];
+      document.getElementById('note-target-name').textContent = list[0].name;
+      document.getElementById('note-modal-input').value = '';
+      const modal = document.getElementById('note-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNoteModal() {
+      const modal = document.getElementById('note-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmLikeWithNote() {
+      const note = document.getElementById('note-modal-input').value.trim();
+      closeNoteModal();
+      handleCardDecision('like', note);
+    }
+
+    async function handleCardDecision(type, noteText = '') {
+      const list = getVisibleCandidates();
+      if (!list.length) return;
+      if (type === 'like' && !ensureRegisteredBeforeAction()) return;
+
+      const target = list[0];
+      const card = document.getElementById('portrait-swipe-card');
+      if (card) {
+        card.classList.add(type === 'skip' ? 'card-fly-left' : 'card-fly-right');
+      }
+
+      setTimeout(async () => {
+        state.photoSlide = 0;
+        if (type === 'skip') {
+          state.seenIds.push(target.id);
+          state.swipeHistory.push(target.id);
+          localStorage.setItem(SEEN_IDS_KEY, JSON.stringify(state.seenIds));
+          renderDiscoverDeck();
+          return;
+        }
+
+        try {
+          const { error } = await sb.from('likes').insert({
+            from_guest_id: String(state.myGuestId),
+            to_guest_id: String(target.id),
+            note: noteText
+          });
+          if (error) throw error;
+
+          const theyLikedMe = state.likes.some(
+            l => l.fromId === String(target.id) && l.toId === String(state.myGuestId)
+          );
+
+          await syncAllFromSupabase(true);
+
+          if (theyLikedMe) {
+            openMutualMatchModal(target);
+          } else {
+            showToast(`Симпатия отправлена: ${target.name}`);
+          }
+        } catch (err) {
+          showToast('Не удалось отправить лайк, попробуйте ещё раз');
+        }
+      }, 260);
+    }
+
+    async function respondToIncomingLike(senderId, accept) {
+      if (!ensureRegisteredBeforeAction()) return;
+      const sender = state.guests.find(g => g.id === String(senderId));
+      if (!sender) return;
+
+      if (!accept) {
+        state.seenIds.push(sender.id);
+        localStorage.setItem(SEEN_IDS_KEY, JSON.stringify(state.seenIds));
+        await sb.from('likes').delete().eq('from_guest_id', sender.id).eq('to_guest_id', String(state.myGuestId));
+        await syncAllFromSupabase(true);
+        showToast('Симпатия отклонена');
+        return;
+      }
+
+      const { error } = await sb.from('likes').insert({
+        from_guest_id: String(state.myGuestId),
+        to_guest_id: String(sender.id),
+        note: 'Взаимная симпатия на Haunted Winter!'
+      });
+      if (!error) {
+        await syncAllFromSupabase(true);
+        openMutualMatchModal(sender);
+      }
+    }
+
+    function openMutualMatchModal(partner) {
+      const dean = resolveStudentDeanForPair(state.user, partner);
+      document.getElementById('match-subtitle').textContent =
+        `Вы и ${partner.name} выбрали друг друга для бала 8 декабря!`;
+      document.getElementById('match-my-photo').src = state.user?.primaryPhoto || partner.primaryPhoto;
+      document.getElementById('match-partner-photo').src = partner.primaryPhoto;
+
+      const greetText = `Привет, ${partner.name}! У нас взаимная симпатия на Зимнем балу Haunted Winter КазГАСА ❄️`;
+      document.getElementById('match-wa-link').href = buildWhatsAppUrl(partner.whatsapp, greetText);
+      document.getElementById('match-ig-link').href = buildInstagramUrl(partner.instagram);
+
+      document.getElementById('match-dean-caption').textContent =
+        `Ответственный студдекан (${dean.code}): ${dean.name} (${dean.phone})`;
+      const deanTicketMsg = `Здравствуйте, ${dean.name}! Мы образовали пару на сайте Haunted Winter (${state.user?.name || 'Гость'} и ${partner.name}) и хотим приобрести билеты на Зимний бал 8 декабря.`;
+      document.getElementById('match-dean-wa-link').href = buildWhatsAppUrl(dean.wa, deanTicketMsg);
+
+      const modal = document.getElementById('match-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMatchModal() {
+      const modal = document.getElementById('match-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 7. RENDER INCOMING LIKES & MUTUAL MATCHES
+    // =========================================================================
+    function renderLikesSection() {
+      const mount = document.getElementById('likes-grid-mount');
+      const incoming = getIncomingLikesForMe();
+
+      if (!incoming.length) {
+        mount.innerHTML = `
+          <div class="col-span-full masquerade-glass p-8 text-center space-y-2">
+            <div class="font-editorial text-2xl text-[#F3E5AB]">Входящих симпатий пока нет</div>
+            <p class="text-xs text-[#8E96A8]">Ставьте лайки в разделе «Поиск пары» — при взаимности здесь сразу появится пара.</p>
+          </div>
+        `;
+        return;
+      }
+
+      mount.innerHTML = incoming.map(({ like, guest }) => `
+        <div class="masquerade-glass overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/5] bg-[#080A0F]">
+            <img src="${guest.primaryPhoto}" alt="${guest.name}" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050608] via-[#050608]/80 to-transparent p-4 pt-12">
+              <div class="text-[10px] text-[#D4AF37] uppercase">${guest.institution === 'kazgasa' ? `КазГАСА • ${guest.school}` : guest.school}</div>
+              <div class="font-editorial text-2xl text-white">${guest.name}, ${guest.age}</div>
+              <div class="text-[11px] text-[#8E96A8]">${guest.group}</div>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            ${like.note ? `
+              <div class="p-3 rounded-xl bg-[#7A1626]/20 border border-[#D4AF37]/30 text-xs italic text-[#F3E5AB]">
+                «${like.note}»
+              </div>
+            ` : `<p class="text-xs text-[#8E96A8] line-clamp-2">${guest.bio}</p>`}
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button type="button" onclick="respondToIncomingLike('${guest.id}', false)" class="py-2.5 text-[11px] btn-royal-outline">
+                Пропустить
+              </button>
+              <button type="button" onclick="respondToIncomingLike('${guest.id}', true)" class="py-2.5 text-[11px] btn-royal-gold">
+                Ответить ♥
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMatchesSection() {
+      const mount = document.getElementById('matches-grid-mount');
+      const matches = getMyMutualMatches();
+
+      if (!matches.length) {
+        mount.innerHTML = `
+          <div class="col-span-full masquerade-glass p-8 text-center space-y-3">
+            <div class="font-editorial text-2xl text-[#F3E5AB]">У вас пока нет подтверждённых пар</div>
+            <p class="text-xs text-[#8E96A8]">Как только кто-то ответит вам взаимностью, здесь откроются его WhatsApp, Instagram и ссылка на покупку билетов.</p>
+          </div>
+        `;
+        return;
+      }
+
+      mount.innerHTML = matches.map(({ partner, note }) => {
+        const dean = resolveStudentDeanForPair(state.user, partner);
+        const greetMsg = `Привет, ${partner.name}! У нас взаимная симпатия на Зимнем балу Haunted Winter КазГАСА ❄️`;
+        const deanMsg = `Здравствуйте, ${dean.name}! Мы пара с сайта Haunted Winter (${state.user?.name || 'Гость'} и ${partner.name}) и хотим купить билеты на бал 8 декабря.`;
+
+        return `
+          <div class="masquerade-glass filigree-corners p-5 space-y-4">
+            <div class="flex items-center gap-4">
+              <img src="${partner.primaryPhoto}" alt="${partner.name}"
+                class="w-20 h-24 rounded-2xl object-cover border border-[#D4AF37]/50 shrink-0" />
+              <div>
+                <div class="text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase">
+                  ${partner.institution === 'kazgasa' ? `КазГАСА • ${partner.school}` : partner.school}
+                </div>
+                <h3 class="font-editorial text-2xl text-white">${partner.name}, ${partner.age}</h3>
+                <div class="text-xs text-[#8E96A8]">${partner.group}</div>
+                <div class="text-[11px] text-[#F3E5AB] mt-1">${partner.instagram} • ${partner.whatsapp}</div>
+              </div>
+            </div>
+
+            ${note ? `<div class="text-xs italic text-[#D6DCE8] bg-white/5 px-3.5 py-2 rounded-xl">«${note}»</div>` : ''}
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="${buildWhatsAppUrl(partner.whatsapp, greetMsg)}" target="_blank" rel="noopener"
+                class="py-2.5 px-3 rounded-xl bg-emerald-600/20 border border-emerald-400/40 text-emerald-200 text-xs text-center hover:bg-emerald-600/30 transition">
+                WhatsApp пары ↗
+              </a>
+              <a href="${buildInstagramUrl(partner.instagram)}" target="_blank" rel="noopener"
+                class="py-2.5 px-3 rounded-xl bg-pink-600/20 border border-pink-400/40 text-pink-200 text-xs text-center hover:bg-pink-600/30 transition">
+                Instagram ↗
+              </a>
+            </div>
+
+            <a href="${buildWhatsAppUrl(dean.wa, deanMsg)}" target="_blank" rel="noopener"
+              class="block w-full py-3 text-center text-[11px] btn-royal-gold">
+              Купить билеты у студдекана ${dean.code} (${dean.name})
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. WHISPERING WALL & CORONATION VOTING
+    // =========================================================================
+    async function publishSecretWhisper(event) {
+      event.preventDefault();
+      const target = document.getElementById('secret-target').value;
+      const signature = document.getElementById('secret-signature').value.trim() || 'Анонимно';
+      const text = document.getElementById('secret-text').value.trim();
+      if (!text) return;
+
+      const { error } = await sb.from('whispers').insert({
+        target,
+        signature,
+        text,
+        echo_count: 1
+      });
+      if (!error) {
+        document.getElementById('secret-text').value = '';
+        await syncAllFromSupabase(true);
+        showToast('Тайное послание запечатано сургучом');
+      }
+    }
+
+    async function resonateWhisper(whisperId, currentCount) {
+      await sb.from('whispers').update({ echo_count: (currentCount || 1) + 1 }).eq('id', whisperId);
+      await syncAllFromSupabase(true);
+    }
+
+    async function voteForCoronationCouple(coupleId) {
+      if (!ensureRegisteredBeforeAction()) return;
+      const { error } = await sb.from('votes').upsert({
+        voter_guest_id: String(state.myGuestId),
+        couple_id: String(coupleId)
+      });
+      if (!error) {
+        state.votedCoupleId = String(coupleId);
+        localStorage.setItem(VOTED_KEY, state.votedCoupleId);
+        await syncAllFromSupabase(true);
+        showToast('Ваш голос в коронации учтён');
+      }
+    }
+
+    function renderSecretsAndCrown() {
+      const secretsMount = document.getElementById('secrets-list-mount');
+      if (!state.whispers.length) {
+        secretsMount.innerHTML = `
+          <div class="masquerade-glass p-6 text-center text-xs text-[#8E96A8]">
+            Стена тайн пока чиста — станьте первым, кто оставит послание к Зимнему балу.
+          </div>
+        `;
+      } else {
+        secretsMount.innerHTML = state.whispers.map(w => `
+          <div class="masquerade-glass p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-[10px] tracking-wider uppercase">
+              <span class="text-[#D4AF37]">Кому: ${w.target}</span>
+              <span class="text-[#8E96A8]">От: ${w.signature}</span>
+            </div>
+            <p class="font-editorial text-lg text-[#F4F6FA] leading-snug">«${w.text}»</p>
+            <div class="flex justify-end">
+              <button type="button" onclick="resonateWhisper('${w.id}', ${w.echoCount})"
+                class="px-3 py-1 rounded-full bg-[#7A1626]/25 border border-[#D4AF37]/30 text-[11px] text-[#F3E5AB] hover:bg-[#7A1626]/40 transition">
+                ✦ Откликнуться (${w.echoCount})
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const crownMount = document.getElementById('crown-voting-mount');
+      const globalPairs = getAllConfirmedPairsGlobally();
+      if (!globalPairs.length) {
+        crownMount.innerHTML = `
+          <div class="masquerade-glass p-6 text-center space-y-2">
+            <div class="font-editorial text-xl text-[#F3E5AB]">Номинанты появятся после первых мэтчей</div>
+            <p class="text-xs text-[#8E96A8]">Как только участники образуют взаимную пару, их дуэт автоматически появится здесь.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const totalVotes = state.votes.length || 1;
+      crownMount.innerHTML = globalPairs.map(pair => {
+        const count = state.votes.filter(v => v.coupleId === pair.id).length;
+        const pct = state.votes.length ? Math.round((count / totalVotes) * 100) : 0;
+        const isVoted = state.votedCoupleId === pair.id;
+
+        return `
+          <div class="masquerade-glass p-4 space-y-3 border ${isVoted ? 'border-[#D4AF37]' : 'border-[#D4AF37]/25'}">
+            <div class="flex items-center gap-3">
+              <div class="flex -space-x-3 shrink-0">
+                <img src="${pair.guestA.primaryPhoto}" class="w-11 h-11 rounded-full object-cover border-2 border-[#D4AF37]" />
+                <img src="${pair.guestB.primaryPhoto}" class="w-11 h-11 rounded-full object-cover border-2 border-[#D4AF37]" />
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="font-editorial text-lg text-white truncate">${pair.title}</div>
+                <div class="text-[10px] text-[#D4AF37]">${count} голосов (${pct}%)</div>
+              </div>
+              <button type="button" onclick="voteForCoronationCouple('${pair.id}')"
+                class="px-3.5 py-2 rounded-xl text-[10px] uppercase tracking-wider ${isVoted ? 'btn-royal-gold' : 'btn-royal-outline'}">
+                ${isVoted ? 'Ваш выбор' : 'Голосовать'}
+              </button>
+            </div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB]" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. VIP TICKET, LIVE ANALYTICS & STUDENT DEANS
+    // =========================================================================
+    function renderTicketAndStats() {
+      const u = state.user;
+      document.getElementById('vip-pass-name').textContent = u ? u.name : 'Гость бала (заполните анкету)';
+      document.getElementById('vip-pass-school').textContent = u
+        ? `${u.institution === 'kazgasa' ? 'КазГАСА • ' + u.school : u.school} • ${u.group}`
+        : 'КазГАСА • Дворец «Бақшасарай»';
+      document.getElementById('vip-pass-number').textContent = u
+        ? String(u.id).slice(0, 8).toUpperCase()
+        : '2026-VIP';
+
+      const activeGuests = state.guests.filter(g => g.status !== 'Забанен');
+      const kazCount = activeGuests.filter(g => g.institution === 'kazgasa').length;
+      const extCount = activeGuests.filter(g => g.institution === 'external').length;
+      const pairsCount = getAllConfirmedPairsGlobally().length;
+
+      document.getElementById('stat-total-guests').textContent = activeGuests.length;
+      document.getElementById('stat-kazgasa-guests').textContent = kazCount;
+      document.getElementById('stat-external-guests').textContent = extCount;
+      document.getElementById('stat-total-pairs').textContent = pairsCount;
+
+      const schools = ['ШИ', 'ШД', 'ШС', 'ША'];
+      const maxVal = Math.max(1, kazCount);
+      document.getElementById('school-bars-mount').innerHTML = schools.map(code => {
+        const cnt = activeGuests.filter(g => g.institution === 'kazgasa' && g.school === code).length;
+        const pct = Math.round((cnt / maxVal) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="text-[#F3E5AB] font-medium">${code} — студдекан ${STUDENT_DEANS[code].name}</span>
+              <span class="text-[#8E96A8]">${cnt} чел.</span>
+            </div>
+            <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-[#B88F28] to-[#F3E5AB]" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDeansList() {
+      const mount = document.getElementById('deans-list-mount');
+      mount.innerHTML = Object.values(STUDENT_DEANS).map(d => {
+        const msg = `Здравствуйте, ${d.name}! Хочу приобрести билет на Зимний бал Haunted Winter (школа ${d.code}).`;
+        return `
+          <a href="${buildWhatsAppUrl(d.wa, msg)}" target="_blank" rel="noopener"
+            class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#0B0D12] border border-[#D4AF37]/25 hover:border-[#D4AF37] transition text-xs">
+            <div>
+              <span class="text-[#F3E5AB] font-semibold">${d.code}: ${d.name}</span>
+              <span class="text-[#8E96A8] ml-1.5">${d.phone}</span>
+            </div>
+            <span class="text-[#D4AF37] text-[10px] uppercase tracking-wider">WhatsApp ↗</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. ORGANIZER MODERATION CONSOLE
+    // =========================================================================
+    function openAdminGateModal() {
+      const modal = document.getElementById('admin-gate-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminGateModal() {
+      const modal = document.getElementById('admin-gate-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateMasterKeyCounter(val) {
+      document.getElementById('admin-key-len').textContent = val.length;
+    }
+
+    function toggleAdminKeyVisibility() {
+      const inp = document.getElementById('admin-master-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function verifyAdminMasterKey() {
+      const val = document.getElementById('admin-master-input').value.trim();
+      if (val !== MASTER_ADMIN_KEY) {
+        showToast('Неверный мастер-ключ оргкомитета');
+        return;
+      }
+      state.adminUnlocked = true;
+      closeAdminGateModal();
+      const adminSec = document.getElementById('section-admin');
+      adminSec.classList.remove('hidden');
+      renderAdminTable();
+      adminSec.scrollIntoView({ behavior: 'smooth' });
+      showToast('Доступ оргкомитета подтверждён');
+    }
+
+    function lockAdminConsole() {
+      state.adminUnlocked = false;
+      document.getElementById('section-admin').classList.add('hidden');
+    }
+
+    async function adminSetGuestStatus(guestId, newStatus) {
+      await sb.from('guests').update({ status: newStatus }).eq('id', guestId);
+      await syncAllFromSupabase(true);
+      showToast(`Статус обновлён: ${newStatus}`);
+    }
+
+    async function adminDeleteGuest(guestId) {
+      await sb.from('guests').delete().eq('id', guestId);
+      await syncAllFromSupabase(true);
+      showToast('Анкета удалена из базы');
+    }
+
+    function renderAdminTable() {
+      if (!state.adminUnlocked) return;
+      const tbody = document.getElementById('admin-table-body');
+      tbody.innerHTML = state.guests.map(g => `
+        <tr>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-2.5">
+              <img src="${g.primaryPhoto}" class="w-9 h-9 rounded-lg object-cover" />
+              <div>
+                <div class="text-white font-medium">${g.name}, ${g.age}</div>
+                <div class="text-[10px] text-[#8E96A8]">${g.group}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-3 text-[#D6DCE8]">${g.institution === 'kazgasa' ? 'КазГАСА • ' + g.school : g.school}</td>
+          <td class="py-3 px-3 text-[#8E96A8]">${g.whatsapp}<br/>${g.instagram}</td>
+          <td class="py-3 px-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] ${
+              g.status === 'Забанен' ? 'bg-red-500/20 text-red-300' :
+              g.status === 'Предупреждение' ? 'bg-amber-500/20 text-amber-300' :
+              'bg-emerald-500/20 text-emerald-300'
+            }">${g.status}</span>
+          </td>
+          <td class="py-3 px-3 text-right space-x-1.5">
+            <button type="button" onclick="adminSetGuestStatus('${g.id}', 'Предупреждение')" class="px-2 py-1 rounded bg-amber-500/20 text-amber-200 text-[10px]">Предупр.</button>
+            <button type="button" onclick="adminSetGuestStatus('${g.id}', 'Активен')" class="px-2 py-1 rounded bg-emerald-500/20 text-emerald-200 text-[10px]">Активен</button>
+            <button type="button" onclick="adminSetGuestStatus('${g.id}', 'Забанен')" class="px-2 py-1 rounded bg-red-500/20 text-red-200 text-[10px]">Бан</button>
+            <button type="button" onclick="adminDeleteGuest('${g.id}')" class="px-2 py-1 rounded bg-white/10 text-white text-[10px]">Удалить</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 11. NAVIGATION & VIEW REFRESH
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`section-${tabName}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const isAct = btn.dataset.tab === tabName;
+        btn.classList.toggle('bg-[#D4AF37]/20', isAct);
+        btn.classList.toggle('text-[#F3E5AB]', isAct);
+        btn.classList.toggle('border', isAct);
+        btn.classList.toggle('border-[#D4AF37]/45', isAct);
+        btn.classList.toggle('text-[#8E96A8]', !isAct);
+      });
+
+      refreshAllViews();
+    }
+
+    function goToPrimaryAction() {
+      switchTab(state.user ? 'discover' : 'profile');
+      document.getElementById('workspace-anchor').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function refreshAllViews() {
+      const incCount = getIncomingLikesForMe().length;
+      const matchCount = getMyMutualMatches().length;
+
+      const bLikes = document.getElementById('badge-likes');
+      bLikes.textContent = incCount;
+      bLikes.classList.toggle('hidden', incCount === 0);
+
+      const bMatches = document.getElementById('badge-matches');
+      bMatches.textContent = matchCount;
+      bMatches.classList.toggle('hidden', matchCount === 0);
+
+      renderDiscoverDeck();
+      renderLikesSection();
+      renderMatchesSection();
+      renderSecretsAndCrown();
+      renderTicketAndStats();
+      renderAdminTable();
+    }
+
+    // =========================================================================
+    // 12. AUDIBLE NEOCLASSICAL WALTZ SYNTHESIZER (WEB AUDIO API)
+    // =========================================================================
+    let audioCtx = null;
+    let masterGain = null;
+    let isWaltzPlaying = false;
+    let waltzTimer = null;
+    let waltzStep = 0;
+
+    // D Minor Neoclassical Waltz Progression (3/4 Time)
+    const WALTZ_MEASURES = [
+      { bass: 146.83, chord: [220.00, 261.63, 349.23], melody: [587.33, 523.25, 440.00] }, // Dm7
+      { bass: 116.54, chord: [233.08, 293.66, 349.23], melody: [466.16, 523.25, 587.33] }, // Bbmaj7
+      { bass: 98.00,  chord: [196.00, 233.08, 293.66], melody: [659.25, 587.33, 523.25] }, // Gm
+      { bass: 110.00, chord: [220.00, 277.18, 329.63], melody: [440.00, 554.37, 659.25] }  // A7
+    ];
+
+    function initAudioEngine() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(document.getElementById('waltz-volume').value || '0.45');
+
+        const delay = audioCtx.createDelay();
+        delay.delayTime.value = 0.32;
+        const feedback = audioCtx.createGain();
+        feedback.gain.value = 0.25;
+        delay.connect(feedback);
+        feedback.connect(delay);
+
+        masterGain.connect(audioCtx.destination);
+        delay.connect(audioCtx.destination);
+        masterGain.echoDelay = delay;
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSynthVoice(freq, duration, type, peakGain) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peakGain, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      if (masterGain.echoDelay) gain.connect(masterGain.echoDelay);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function tickWaltzBeat() {
+      if (!isWaltzPlaying) return;
+      const measure = WALTZ_MEASURES[Math.floor(waltzStep / 3) % WALTZ_MEASURES.length];
+      const beatInBar = waltzStep % 3;
+
+      if (beatInBar === 0) {
+        playSynthVoice(measure.bass, 1.3, 'triangle', 0.28);
+      } else {
+        measure.chord.forEach(f => playSynthVoice(f, 0.75, 'sine', 0.09));
+      }
+      playSynthVoice(measure.melody[beatInBar], 1.15, 'sine', 0.16);
+      waltzStep++;
+    }
+
+    function toggleWaltzMusic() {
+      initAudioEngine();
+      isWaltzPlaying = !isWaltzPlaying;
+      const icon = document.getElementById('waltz-icon');
+      const eq = document.getElementById('waltz-eq');
+
+      if (isWaltzPlaying) {
+        icon.textContent = '❚❚';
+        eq.classList.add('eq-playing');
+        // Immediate welcoming celesta arpeggio on click
+        [293.66, 349.23, 440.00, 587.33].forEach((f, i) => {
+          setTimeout(() => playSynthVoice(f, 1.4, 'sine', 0.18), i * 85);
+        });
+        tickWaltzBeat();
+        waltzTimer = setInterval(tickWaltzBeat, 540);
+      } else {
+        icon.textContent = '▶';
+        eq.classList.remove('eq-playing');
+        clearInterval(waltzTimer);
+      }
+    }
+
+    function updateWaltzVolume(val) {
+      if (masterGain) {
+        masterGain.gain.value = parseFloat(val);
+      }
+    }
+
+    // =========================================================================
+    // 13. COUNTDOWN TIMER, 3D VIP CARD TILT & SNOWFALL CANVAS
+    // =========================================================================
+    function startCountdownTimer() {
+      const targetTs = new Date('2026-12-08T17:00:00+05:00').getTime();
+      function update() {
+        const diff = Math.max(0, targetTs - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    function initVipPassTilt() {
+      const card = document.getElementById('vip-pass-card');
+      if (!card) return;
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    function startWinterCanvas() {
+      const canvas = document.getElementById('winter-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      let wind = 0;
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      window.addEventListener('mousemove', (e) => {
+        wind = (e.clientX / w - 0.5) * 1.4;
+      });
+
+      const particles = Array.from({ length: 68 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.6,
+        vy: Math.random() * 0.65 + 0.25,
+        gold: Math.random() > 0.62,
+        alpha: Math.random() * 0.55 + 0.2
+      }));
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.y += p.vy;
+          p.x += wind * (p.r * 0.35) + Math.sin(p.y * 0.01) * 0.25;
+          if (p.y > h) { p.y = -5; p.x = Math.random() * w; }
+          if (p.x > w) p.x = 0;
+          if (p.x < 0) p.x = w;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? `rgba(243, 229, 171, ${p.alpha})`
+            : `rgba(226, 234, 248, ${p.alpha * 0.8})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // =========================================================================
+    // 14. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = async function () {
+      startWinterCanvas();
+      startCountdownTimer();
+      initVipPassTilt();
+      renderInterestChips();
+      renderDeansList();
+      setDiscoverFilter('ALL');
+      updateLiveProfilePreview();
+
+      await syncAllFromSupabase(true);
+      if (state.user) {
+        populateFormFromUser(state.user);
+        switchTab('discover');
+      } else {
+        switchTab('profile');
+      }
+
+      // Background live sync every 15 seconds
+      setInterval(() => syncAllFromSupabase(true), 15000);
+    };
+  </script>
+</body>
+</html>
