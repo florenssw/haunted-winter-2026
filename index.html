@@ -441,7 +441,7 @@
   ======================================================================== -->
   <main id="workspace-anchor" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
 
-    <!-- Active Warning Banner (If user acknowledged warning but hasn't cleared it yet) -->
+    <!-- Active Warning Banner -->
     <div id="persistent-warning-strip" class="hidden p-4 rounded-2xl bg-[#7A1626]/30 border border-rose-400/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div class="flex items-start gap-3">
         <span class="text-rose-300 text-lg leading-none mt-0.5">⚠</span>
@@ -848,7 +848,7 @@
     <section id="section-matches" class="tab-section hidden fade-in-up space-y-6">
       <div>
         <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Взаимный выбор</div>
-        <h2 class="font-editorial text-3xl text-white">Ваши пары и покупка билетов</h2>
+        <h2 class="font-editorial text-3xl text-white">Ваши пары, заявка на «Пару вечера» и билеты</h2>
       </div>
       <div id="matches-grid-mount" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
@@ -902,7 +902,7 @@
             <div class="text-[10px] tracking-[0.3em] text-[#D4AF37] uppercase">Королевский титул</div>
             <h2 class="font-editorial text-3xl text-white">Голосование: Пара вечера</h2>
             <p class="text-xs text-[#8E96A8] mt-1">
-              Все подтверждённые взаимные пары гостей автоматически участвуют в голосовании.
+              Участвуют пары (парень и девушка), которые отправили и подтвердили взаимную заявку в разделе «Мои пары».
             </p>
           </div>
 
@@ -912,7 +912,7 @@
     </section>
 
     <!-- =====================================================================
-         TAB 6: LIVE EVENT ANALYTICS ONLY (NO VIP TICKET SECTION)
+         TAB 6: LIVE EVENT ANALYTICS ONLY
     ====================================================================== -->
     <section id="section-stats" class="tab-section hidden fade-in-up">
       <div class="masquerade-glass filigree-corners p-6 sm:p-8 space-y-6">
@@ -936,7 +936,7 @@
           </div>
           <div class="p-4 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25">
             <div id="stat-total-pairs" class="font-crest text-2xl sm:text-3xl text-rose-400 font-bold">0</div>
-            <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Создано пар</div>
+            <div class="text-[10px] tracking-wider text-[#8E96A8] uppercase mt-1">Номинантов бала</div>
           </div>
         </div>
 
@@ -1054,7 +1054,7 @@
         </div>
       </div>
 
-      <!-- Organizer Sub-Tabs: Moderation Table vs Childhood Photos Archive vs Whispering Wall -->
+      <!-- Organizer Sub-Tabs -->
       <div class="flex flex-wrap gap-2 border-b border-[#D4AF37]/20 pb-3">
         <button type="button" id="admin-subtab-btn-users" onclick="switchAdminSubTab('users')"
           class="px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/45 transition">
@@ -1223,6 +1223,29 @@
   </div>
 
   <!-- =======================================================================
+       MODAL 2B: CONFIRM BREAK PAIR ("РАЗОРВАТЬ ПАРУ")
+  ======================================================================== -->
+  <div id="break-pair-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <div class="masquerade-glass filigree-corners max-w-md w-full p-6 text-center space-y-4 border border-rose-500/45">
+      <div class="text-[10px] tracking-[0.3em] text-rose-400 uppercase font-semibold">Подтверждение действия</div>
+      <h3 class="font-editorial text-2xl text-white">
+        Разорвать пару с <span id="break-pair-name" class="text-[#F3E5AB]">партнёром</span>?
+      </h3>
+      <p class="text-xs text-[#8E96A8] leading-relaxed">
+        Взаимная симпатия будет удалена, приватные контакты закроются, а ваша пара автоматически снимется со стены голосования «Пара вечера».
+      </p>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="closeBreakPairModal()" class="flex-1 py-3 text-xs btn-royal-outline">
+          Оставить пару
+        </button>
+        <button type="button" onclick="confirmBreakPair()" class="flex-1 py-3 text-xs btn-crimson-seal">
+          Да, разорвать
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
        MODAL 3: ORGANIZER MASTER KEY GATEWAY
   ======================================================================== -->
   <div id="admin-gate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
@@ -1377,8 +1400,9 @@
     const VOTED_KEY = 'hw_2026_voted_couple';
     const ACK_WARNING_KEY = 'hw_2026_ack_warning';
     const MASTER_ADMIN_KEY = 'HAUNTED-WINTER-2026-KAZGASA-BAKSHASARAY-VIP-MASTER-KEY-0812';
+    const CROWN_REQ_TOKEN = '||CROWN_REQ||';
 
-    // Единый номер WhatsApp оргкомитета для кнопки на экране блокировки (при необходимости замените на нужный)
+    // Единый номер WhatsApp оргкомитета для кнопки на экране блокировки
     const ORG_COMMITTEE_WA = '77052196881';
 
     const STUDENT_DEANS = {
@@ -1428,15 +1452,16 @@
       draftPrimary: null,
       draftChild: null,
       pendingNoteTarget: null,
+      pendingBreakPartnerId: null,
       adminUnlocked: false,
       adminSubTab: 'users',
       childhoodSchoolFilter: 'ALL',
       modTargetGuestId: null,
-      modActionType: null // 'warn' | 'ban'
+      modActionType: null
     };
 
     // =========================================================================
-    // 2. TOAST & CLIPBOARD HELPERS
+    // 2. TOAST, CLIPBOARD & NOTE TOKEN HELPERS
     // =========================================================================
     let toastTimeout = null;
     function showToast(msg) {
@@ -1447,6 +1472,13 @@
       toastTimeout = setTimeout(() => {
         banner.classList.add('opacity-0', 'translate-y-3');
       }, 3200);
+    }
+
+    function parseLikeNote(rawNote) {
+      const str = String(rawNote || '');
+      const hasCrownReq = str.includes(CROWN_REQ_TOKEN);
+      const cleanNote = str.split(CROWN_REQ_TOKEN).join('').trim();
+      return { cleanNote, hasCrownReq };
     }
 
     function copyTextSafe(text, label) {
@@ -1989,7 +2021,7 @@
     }
 
     // =========================================================================
-    // 7. MATCHMAKING LOGIC, MUTUAL MATCHES & STUDENT DEAN ROUTING
+    // 7. MATCHMAKING, CROWN APPLICATION REQUESTS & BREAK PAIR LOGIC
     // =========================================================================
     function getMySentLikeIds() {
       if (!state.myGuestId) return new Set();
@@ -2012,21 +2044,40 @@
 
     function getMyMutualMatches() {
       if (!state.myGuestId) return [];
-      const mySent = getMySentLikeIds();
-      const incomingFromIds = new Set(
-        state.likes.filter(l => l.toId === String(state.myGuestId)).map(l => l.fromId)
-      );
-      const mutualIds = [...mySent].filter(id => incomingFromIds.has(id));
-      return mutualIds
-        .map(id => {
-          const partner = state.guests.find(g => g.id === id && !isStatusBanned(g.status));
-          if (!partner) return null;
-          const theirLike = state.likes.find(l => l.fromId === id && l.toId === String(state.myGuestId));
-          return { partner, note: theirLike?.note || '' };
-        })
-        .filter(Boolean);
+      const mySentLikes = state.likes.filter(l => l.fromId === String(state.myGuestId));
+      const incomingLikes = state.likes.filter(l => l.toId === String(state.myGuestId));
+
+      const results = [];
+      const seenPartners = new Set();
+
+      mySentLikes.forEach(myLike => {
+        const partnerId = myLike.toId;
+        if (seenPartners.has(partnerId)) return;
+        const theirLike = incomingLikes.find(l => l.fromId === partnerId);
+        if (!theirLike) return;
+
+        const partner = state.guests.find(g => g.id === partnerId && !isStatusBanned(g.status));
+        if (!partner) return;
+
+        seenPartners.add(partnerId);
+        const myParsed = parseLikeNote(myLike.note);
+        const theirParsed = parseLikeNote(theirLike.note);
+
+        results.push({
+          partner,
+          myLikeId: myLike.id,
+          theirLikeId: theirLike.id,
+          note: theirParsed.cleanNote,
+          myCrownReq: myParsed.hasCrownReq,
+          partnerCrownReq: theirParsed.hasCrownReq,
+          mutualCrownConfirmed: myParsed.hasCrownReq && theirParsed.hasCrownReq
+        });
+      });
+
+      return results;
     }
 
+    // ONLY opposite-gender pairs (male + female) who BOTH confirmed the Crown Application appear on "Пара вечера"
     function getAllConfirmedPairsGlobally() {
       const pairMap = new Map();
       const guestById = new Map(
@@ -2036,9 +2087,19 @@
       state.likes.forEach(l1 => {
         const reciprocal = state.likes.find(l2 => l2.fromId === l1.toId && l2.toId === l1.fromId);
         if (!reciprocal) return;
+
         const g1 = guestById.get(l1.fromId);
         const g2 = guestById.get(l1.toId);
         if (!g1 || !g2) return;
+
+        // Rule 1: Exclude same-sex pairs (e.g., girl + girl) from "Пара вечера"
+        if (g1.gender === g2.gender) return;
+
+        // Rule 2: Both partners must have sent/accepted the Coronation request
+        const req1 = parseLikeNote(l1.note).hasCrownReq;
+        const req2 = parseLikeNote(reciprocal.note).hasCrownReq;
+        if (!req1 || !req2) return;
+
         const sortedIds = [g1.id, g2.id].sort();
         const key = sortedIds.join('__');
         if (!pairMap.has(key)) {
@@ -2053,6 +2114,114 @@
         }
       });
       return Array.from(pairMap.values());
+    }
+
+    async function sendOrAcceptCrownRequest(partnerId) {
+      if (!ensureRegisteredBeforeAction()) return;
+      const partner = state.guests.find(g => g.id === String(partnerId));
+      if (!partner) return;
+
+      if (state.user.gender === partner.gender) {
+        showToast('Номинация «Пара вечера» доступна только для пар парень + девушка');
+        return;
+      }
+
+      const myLike = state.likes.find(
+        l => l.fromId === String(state.myGuestId) && l.toId === String(partnerId)
+      );
+      if (!myLike) return;
+
+      const theirLike = state.likes.find(
+        l => l.fromId === String(partnerId) && l.toId === String(state.myGuestId)
+      );
+      const partnerAlreadyRequested = theirLike ? parseLikeNote(theirLike.note).hasCrownReq : false;
+
+      const { cleanNote } = parseLikeNote(myLike.note);
+      const updatedNote = cleanNote ? `${cleanNote} ${CROWN_REQ_TOKEN}` : CROWN_REQ_TOKEN;
+
+      const { error } = await sb.from('likes').update({ note: updatedNote }).eq('id', myLike.id);
+      if (error) {
+        showToast('Не удалось отправить заявку, попробуйте ещё раз');
+        return;
+      }
+
+      await syncAllFromSupabase(true);
+      if (partnerAlreadyRequested) {
+        showToast('Заявка принята! Ваша пара теперь на стене «Пара вечера» 👑');
+      } else {
+        showToast(`Заявка на «Пару вечера» отправлена: ${partner.name}`);
+      }
+    }
+
+    async function cancelOrDeclineCrownRequest(partnerId, isDecliningPartner = false) {
+      if (!ensureRegisteredBeforeAction()) return;
+
+      if (isDecliningPartner) {
+        const theirLike = state.likes.find(
+          l => l.fromId === String(partnerId) && l.toId === String(state.myGuestId)
+        );
+        if (theirLike) {
+          const { cleanNote } = parseLikeNote(theirLike.note);
+          await sb.from('likes').update({ note: cleanNote }).eq('id', theirLike.id);
+        }
+      }
+
+      const myLike = state.likes.find(
+        l => l.fromId === String(state.myGuestId) && l.toId === String(partnerId)
+      );
+      if (myLike) {
+        const { cleanNote } = parseLikeNote(myLike.note);
+        await sb.from('likes').update({ note: cleanNote }).eq('id', myLike.id);
+      }
+
+      const coupleId = [String(state.myGuestId), String(partnerId)].sort().join('__');
+      await sb.from('votes').delete().eq('couple_id', coupleId);
+
+      await syncAllFromSupabase(true);
+      showToast(isDecliningPartner ? 'Заявка на «Пару вечера» отклонена' : 'Заявка на «Пару вечера» отозвана');
+    }
+
+    function openBreakPairModal(partnerId, partnerName) {
+      state.pendingBreakPartnerId = String(partnerId);
+      document.getElementById('break-pair-name').textContent = partnerName;
+      const modal = document.getElementById('break-pair-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBreakPairModal() {
+      state.pendingBreakPartnerId = null;
+      const modal = document.getElementById('break-pair-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function confirmBreakPair() {
+      const partnerId = state.pendingBreakPartnerId;
+      closeBreakPairModal();
+      if (!partnerId || !state.myGuestId) return;
+
+      try {
+        const myId = String(state.myGuestId);
+        const coupleId = [myId, partnerId].sort().join('__');
+
+        await Promise.all([
+          sb.from('likes').delete().eq('from_guest_id', myId).eq('to_guest_id', partnerId),
+          sb.from('likes').delete().eq('from_guest_id', partnerId).eq('to_guest_id', myId),
+          sb.from('votes').delete().eq('couple_id', coupleId)
+        ]);
+
+        if (!state.seenIds.includes(partnerId)) {
+          state.seenIds.push(partnerId);
+          localStorage.setItem(SEEN_IDS_KEY, JSON.stringify(state.seenIds));
+        }
+
+        await syncAllFromSupabase(true);
+        showToast('Пара разорвана');
+      } catch (err) {
+        console.error('Break pair error:', err);
+        showToast('Не удалось разорвать пару, попробуйте ещё раз');
+      }
     }
 
     function resolveStudentDeanForPair(userA, userB) {
@@ -2420,33 +2589,36 @@
         return;
       }
 
-      mount.innerHTML = incoming.map(({ like, guest }) => `
-        <div class="masquerade-glass overflow-hidden flex flex-col">
-          <div class="relative aspect-[4/5] bg-[#080A0F]">
-            <img src="${guest.primaryPhoto}" alt="${guest.name}" class="w-full h-full object-cover" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050608] via-[#050608]/80 to-transparent p-4 pt-12">
-              <div class="text-[10px] text-[#D4AF37] uppercase">${guest.institution === 'kazgasa' ? `КазГАСА • ${guest.school}` : guest.school}</div>
-              <div class="font-editorial text-2xl text-white">${guest.name}, ${guest.age}</div>
-              <div class="text-[11px] text-[#8E96A8]">${guest.group}</div>
-            </div>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-            ${like.note ? `
-              <div class="p-3 rounded-xl bg-[#7A1626]/20 border border-[#D4AF37]/30 text-xs italic text-[#F3E5AB]">
-                «${like.note}»
+      mount.innerHTML = incoming.map(({ like, guest }) => {
+        const { cleanNote } = parseLikeNote(like.note);
+        return `
+          <div class="masquerade-glass overflow-hidden flex flex-col">
+            <div class="relative aspect-[4/5] bg-[#080A0F]">
+              <img src="${guest.primaryPhoto}" alt="${guest.name}" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#050608] via-[#050608]/80 to-transparent p-4 pt-12">
+                <div class="text-[10px] text-[#D4AF37] uppercase">${guest.institution === 'kazgasa' ? `КазГАСА • ${guest.school}` : guest.school}</div>
+                <div class="font-editorial text-2xl text-white">${guest.name}, ${guest.age}</div>
+                <div class="text-[11px] text-[#8E96A8]">${guest.group}</div>
               </div>
-            ` : `<p class="text-xs text-[#8E96A8] line-clamp-2">${guest.bio}</p>`}
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <button type="button" onclick="respondToIncomingLike('${guest.id}', false)" class="py-2.5 text-[11px] btn-royal-outline">
-                Пропустить
-              </button>
-              <button type="button" onclick="respondToIncomingLike('${guest.id}', true)" class="py-2.5 text-[11px] btn-royal-gold">
-                Ответить ♥
-              </button>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              ${cleanNote ? `
+                <div class="p-3 rounded-xl bg-[#7A1626]/20 border border-[#D4AF37]/30 text-xs italic text-[#F3E5AB]">
+                  «${cleanNote}»
+                </div>
+              ` : `<p class="text-xs text-[#8E96A8] line-clamp-2">${guest.bio}</p>`}
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="respondToIncomingLike('${guest.id}', false)" class="py-2.5 text-[11px] btn-royal-outline">
+                  Пропустить
+                </button>
+                <button type="button" onclick="respondToIncomingLike('${guest.id}', true)" class="py-2.5 text-[11px] btn-royal-gold">
+                  Ответить ♥
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function renderMatchesSection() {
@@ -2457,33 +2629,97 @@
         mount.innerHTML = `
           <div class="col-span-full masquerade-glass p-8 text-center space-y-3">
             <div class="font-editorial text-2xl text-[#F3E5AB]">У вас пока нет подтверждённых пар</div>
-            <p class="text-xs text-[#8E96A8]">Как только кто-то ответит вам взаимностью, здесь откроются его WhatsApp, Instagram и ссылка на покупку билетов.</p>
+            <p class="text-xs text-[#8E96A8]">Как только кто-то ответит вам взаимностью, здесь откроются его WhatsApp, Instagram, заявка на «Пару вечера» и покупка билетов.</p>
           </div>
         `;
         return;
       }
 
-      mount.innerHTML = matches.map(({ partner, note }) => {
+      mount.innerHTML = matches.map(({ partner, note, myCrownReq, partnerCrownReq, mutualCrownConfirmed }) => {
         const dean = resolveStudentDeanForPair(state.user, partner);
         const greetMsg = `Привет, ${partner.name}! У нас взаимная симпатия на Зимнем балу Haunted Winter КазГАСА ❄️`;
         const deanMsg = `Здравствуйте, ${dean.name}! Мы пара с сайта Haunted Winter (${state.user?.name || 'Гость'} и ${partner.name}) и хотим купить билеты на бал 8 декабря.`;
+
+        const isOppositeGender = state.user && partner && state.user.gender !== partner.gender;
+        let crownBlockHtml = '';
+
+        if (!isOppositeGender) {
+          crownBlockHtml = `
+            <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-[#8E96A8]">
+              Номинация «Пара вечера» доступна только для пар парень + девушка.
+            </div>
+          `;
+        } else if (mutualCrownConfirmed) {
+          crownBlockHtml = `
+            <div class="p-3.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/50 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs text-[#F3E5AB] font-medium">
+                👑 Ваша пара участвует в стене «Пара вечера»
+              </div>
+              <button type="button" onclick="cancelOrDeclineCrownRequest('${partner.id}', true)"
+                class="px-3 py-1.5 rounded-lg border border-white/20 text-[10px] text-[#D6DCE8] hover:border-rose-400 hover:text-rose-200 transition">
+                Снять с голосования
+              </button>
+            </div>
+          `;
+        } else if (!myCrownReq && partnerCrownReq) {
+          crownBlockHtml = `
+            <div class="p-3.5 rounded-xl bg-[#7A1626]/25 border border-[#D4AF37]/50 space-y-2.5">
+              <div class="text-xs text-[#F3E5AB] font-medium">
+                👑 ${partner.name} приглашает вас подать заявку на «Пару вечера»!
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="sendOrAcceptCrownRequest('${partner.id}')"
+                  class="py-2 text-[10px] btn-royal-gold">
+                  Принять заявку ✦
+                </button>
+                <button type="button" onclick="cancelOrDeclineCrownRequest('${partner.id}', true)"
+                  class="py-2 text-[10px] btn-royal-outline">
+                  Отклонить
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (myCrownReq && !partnerCrownReq) {
+          crownBlockHtml = `
+            <div class="p-3.5 rounded-xl bg-[#07090E] border border-[#D4AF37]/35 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[11px] text-[#D4AF37]">
+                ⏳ Заявка на «Пару вечера» отправлена (ждём ответа партнёра)
+              </div>
+              <button type="button" onclick="cancelOrDeclineCrownRequest('${partner.id}', false)"
+                class="px-3 py-1.5 rounded-lg border border-white/15 text-[10px] text-[#8E96A8] hover:text-white transition">
+                Отменить заявку
+              </button>
+            </div>
+          `;
+        } else {
+          crownBlockHtml = `
+            <button type="button" onclick="sendOrAcceptCrownRequest('${partner.id}')"
+              class="w-full py-2.5 px-3 rounded-xl bg-[#D4AF37]/12 border border-[#D4AF37]/45 text-[#F3E5AB] text-[11px] uppercase tracking-wider hover:bg-[#D4AF37]/20 transition">
+              👑 Подать заявку в «Пару вечера»
+            </button>
+          `;
+        }
+
+        const safePartnerName = partner.name.replace(/'/g, "\\'");
 
         return `
           <div class="masquerade-glass filigree-corners p-5 space-y-4">
             <div class="flex items-center gap-4">
               <img src="${partner.primaryPhoto}" alt="${partner.name}"
                 class="w-20 h-24 rounded-2xl object-cover border border-[#D4AF37]/50 shrink-0" />
-              <div>
+              <div class="min-w-0 flex-1">
                 <div class="text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase">
                   ${partner.institution === 'kazgasa' ? `КазГАСА • ${partner.school}` : partner.school}
                 </div>
-                <h3 class="font-editorial text-2xl text-white">${partner.name}, ${partner.age}</h3>
+                <h3 class="font-editorial text-2xl text-white truncate">${partner.name}, ${partner.age}</h3>
                 <div class="text-xs text-[#8E96A8]">${partner.group}</div>
-                <div class="text-[11px] text-[#F3E5AB] mt-1">${partner.instagram} • ${partner.whatsapp}</div>
+                <div class="text-[11px] text-[#F3E5AB] mt-1 truncate">${partner.instagram} • ${partner.whatsapp}</div>
               </div>
             </div>
 
             ${note ? `<div class="text-xs italic text-[#D6DCE8] bg-white/5 px-3.5 py-2 rounded-xl">«${note}»</div>` : ''}
+
+            ${crownBlockHtml}
 
             <div class="grid grid-cols-2 gap-2.5">
               <a href="${buildWhatsAppUrl(partner.whatsapp, greetMsg)}" target="_blank" rel="noopener"
@@ -2500,6 +2736,11 @@
               class="block w-full py-3 text-center text-[11px] btn-royal-gold">
               Купить билеты у студдекана ${dean.code} (${dean.name})
             </a>
+
+            <button type="button" onclick="openBreakPairModal('${partner.id}', '${safePartnerName}')"
+              class="w-full py-2.5 rounded-xl border border-rose-500/30 bg-rose-950/20 text-rose-300/90 text-[11px] uppercase tracking-wider hover:bg-rose-900/35 hover:border-rose-400/50 transition">
+              ✕ Разорвать пару
+            </button>
           </div>
         `;
       }).join('');
@@ -2578,8 +2819,10 @@
       if (!globalPairs.length) {
         crownMount.innerHTML = `
           <div class="masquerade-glass p-6 text-center space-y-2">
-            <div class="font-editorial text-xl text-[#F3E5AB]">Номинанты появятся после первых мэтчей</div>
-            <p class="text-xs text-[#8E96A8]">Как только участники образуют взаимную пару, их дуэт автоматически появится здесь.</p>
+            <div class="font-editorial text-xl text-[#F3E5AB]">Номинанты появятся после подтверждения заявок</div>
+            <p class="text-xs text-[#8E96A8]">
+              Когда парень и девушка образуют пару и взаимно подтвердят заявку в разделе «Мои пары», их дуэт появится здесь.
+            </p>
           </div>
         `;
         return;
@@ -2616,7 +2859,7 @@
     }
 
     // =========================================================================
-    // 10. LIVE ANALYTICS & STUDENT DEANS (VIP TICKET REMOVED)
+    // 10. LIVE ANALYTICS & STUDENT DEANS
     // =========================================================================
     function renderStatsAndDeans() {
       const activeGuests = state.guests.filter(g => !isStatusBanned(g.status));
@@ -2766,7 +3009,7 @@
         showToast('Послание со стены тайн удалено');
       } catch (err) {
         console.error('Whisper delete error:', err);
-        showToast('Ошибка удаления: проверьте RLS-политику DELETE для таблицы whispers в Supabase');
+        showToast('Ошибка удаления: проверьте настройки RLS для таблицы whispers в Supabase');
       }
     }
 
@@ -3295,7 +3538,7 @@
         switchTab('profile');
       }
 
-      // Real-time sync every 6 seconds so warnings, bans, and whispers update automatically
+      // Real-time sync every 6 seconds so warnings, bans, crown requests, and whispers update automatically
       setInterval(() => syncAllFromSupabase(true), 6000);
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) syncAllFromSupabase(true);
