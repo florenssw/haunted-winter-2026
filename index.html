@@ -281,54 +281,99 @@
       </svg>
     </div>
 
-    <!-- Center Crest, Title, Countdown & Primary CTAs -->
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center my-auto py-6">
+    <!-- Center Official Logo, Subtitle, Countdown & Primary CTAs -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center my-auto py-4">
       <!-- Live DB Status Pill -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B0D12]/90 border border-[#D4AF37]/30 mb-6">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B0D12]/90 border border-[#D4AF37]/30 mb-4">
         <span id="db-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span id="db-status-label" class="text-[10px] tracking-[0.26em] text-[#D4AF37] uppercase">
           База данных подключена • Live
         </span>
       </div>
 
-      <!-- Filigree Snowflake Crest -->
-      <div class="flex justify-center mb-4">
-        <svg class="w-16 h-16 sm:w-20 sm:h-20 text-[#F3E5AB] drop-shadow-[0_0_18px_rgba(212,175,55,0.45)]" viewBox="0 0 100 100" fill="none">
-          <circle cx="50" cy="50" r="44" stroke="url(#goldGrad)" stroke-width="0.8" stroke-dasharray="3 3" />
-          <path d="M50 8V92M8 50H92M20 20L80 80M80 20L20 80" stroke="url(#goldGrad)" stroke-width="1.3" stroke-linecap="round" />
-          <path d="M50 18L43 26M50 18L57 26M50 82L43 74M50 82L57 74M18 50L26 43M18 50L26 57M82 50L74 43M82 50L74 57" stroke="#F3E5AB" stroke-width="1.2" stroke-linecap="round" />
-          <polygon points="50,36 64,50 50,64 36,50" stroke="#D4AF37" stroke-width="1.3" fill="rgba(212,175,55,0.12)" />
-          <defs>
-            <linearGradient id="goldGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F3E5AB" />
-              <stop offset="50%" stop-color="#D4AF37" />
-              <stop offset="100%" stop-color="#F3E5AB" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
       <div class="text-[11px] sm:text-xs tracking-[0.42em] text-[#D4AF37] uppercase mb-2">
         Зимний бал КазГАСА • @haunted.winter.kazgasa
       </div>
 
-      <h1 class="font-crest text-4xl sm:text-6xl md:text-7xl font-bold tracking-[0.14em] foil-title leading-tight">
-        HAUNTED WINTER
-      </h1>
+      <!-- Official HAUNTED WINTER Logo (Loads Haunted-Winter.png if uploaded, with exact vector emblem fallback) -->
+      <div class="flex justify-center my-1">
+        <img id="official-hw-logo-img" src="Haunted-Winter.png" alt="HAUNTED WINTER"
+          class="mx-auto w-full max-w-[330px] sm:max-w-[440px] h-auto object-contain mix-blend-screen drop-shadow-[0_0_26px_rgba(255,255,255,0.22)]"
+          onerror="this.style.display='none'; document.getElementById('official-hw-logo-svg').classList.remove('hidden');" />
 
-      <p class="font-editorial italic text-xl sm:text-2xl text-[#D6DCE8] mt-3 max-w-2xl mx-auto">
+        <svg id="official-hw-logo-svg" class="hidden w-full max-w-[350px] sm:max-w-[460px] h-auto drop-shadow-[0_0_24px_rgba(255,255,255,0.2)]"
+          viewBox="0 0 680 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hwSilverFill" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="50%" stop-color="#F2F5FA" />
+              <stop offset="100%" stop-color="#DCE2EE" />
+            </linearGradient>
+          </defs>
+
+          <!-- Top Center Crystalline Snowflake -->
+          <g transform="translate(340, 56)" stroke="#FFFFFF" stroke-linecap="round">
+            <line x1="0" y1="-26" x2="0" y2="26" stroke-width="1.6" />
+            <line x1="-22.5" y1="-13" x2="22.5" y2="13" stroke-width="1.6" />
+            <line x1="-22.5" y1="13" x2="22.5" y2="-13" stroke-width="1.6" />
+            <path d="M-5,-17 L0,-11 L5,-17 M-5,17 L0,11 L5,17" stroke-width="1.2" />
+            <path d="M-17,-4 L-10,-6 L-12,-13 M17,4 L10,6 L12,13" stroke-width="1.2" />
+            <path d="M-17,4 L-10,6 L-12,13 M17,-4 L10,-6 L12,-13" stroke-width="1.2" />
+            <polygon points="0,-7 6,0 0,7 -6,0" fill="none" stroke-width="1.2" />
+          </g>
+
+          <!-- Left & Right Symmetrical Ribbons + 4 Hanging Diamond Drops -->
+          <path d="M214,38 C216,54 232,62 252,55 C272,48 294,45 308,60 C295,41 271,39 250,47 C233,53 221,48 214,38 Z" fill="#FFFFFF" />
+          <path d="M466,38 C464,54 448,62 428,55 C408,48 386,45 372,60 C385,41 409,39 430,47 C447,53 459,48 466,38 Z" fill="#FFFFFF" />
+
+          <path d="M236,55 Q232,76 236,92" stroke="#FFFFFF" stroke-width="1.1" />
+          <polygon points="236,90 242,98 236,106 230,98" fill="#FFFFFF" />
+
+          <path d="M294,55 Q298,78 294,96" stroke="#FFFFFF" stroke-width="1.1" />
+          <polygon points="294,94 300,102 294,110 288,102" fill="#FFFFFF" />
+
+          <path d="M386,55 Q382,78 386,96" stroke="#FFFFFF" stroke-width="1.1" />
+          <polygon points="386,94 392,102 386,110 380,102" fill="#FFFFFF" />
+
+          <path d="M444,55 Q448,76 444,92" stroke="#FFFFFF" stroke-width="1.1" />
+          <polygon points="444,90 450,98 444,106 438,98" fill="#FFFFFF" />
+
+          <!-- Calligraphic Swirl Flourishes (H, W, R) -->
+          <path d="M162,126 C118,118 82,146 92,174 C100,196 130,192 128,172 C126,158 110,160 112,171" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M166,198 C110,202 58,180 50,210 C42,238 86,252 136,222 C154,212 168,208 182,216" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M180,256 C158,256 150,276 164,284 C174,290 186,280 180,270" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M518,252 C558,284 612,286 626,260 C636,240 612,226 598,238" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- HAUNTED WINTER Typography -->
+          <text x="342" y="190" text-anchor="middle" fill="url(#hwSilverFill)"
+            font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="76" letter-spacing="2">
+            HAUNTED
+          </text>
+          <text x="345" y="266" text-anchor="middle" fill="url(#hwSilverFill)"
+            font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="80" letter-spacing="2">
+            WINTER
+          </text>
+
+          <!-- Bottom 4-Point Star Ornament -->
+          <line x1="252" y1="298" x2="324" y2="298" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+          <polygon points="340,287 343.5,294.5 351,298 343.5,301.5 340,309 336.5,301.5 329,298 336.5,294.5" fill="#FFFFFF" />
+          <line x1="356" y1="298" x2="428" y2="298" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <p class="font-editorial italic text-xl sm:text-2xl text-[#D6DCE8] mt-1 max-w-2xl mx-auto">
         «Там, где зима встречается с тьмой. Там, где оживает магия»
       </p>
 
       <!-- Event Date & Venue Bar -->
-      <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-8 px-6 py-3 rounded-2xl bg-[#0B0D12]/80 border border-[#D4AF37]/25 text-xs tracking-[0.2em] uppercase">
+      <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-4 sm:gap-8 px-6 py-3 rounded-2xl bg-[#0B0D12]/80 border border-[#D4AF37]/25 text-xs tracking-[0.2em] uppercase">
         <span class="text-[#F3E5AB] font-semibold">08.12.2026 • 17:00</span>
         <span class="hidden sm:inline text-[#D4AF37]/40">|</span>
         <span class="text-[#E8ECF2]">Алматы • Дворец «Бақшасарай»</span>
       </div>
 
       <!-- Live Countdown Timer -->
-      <div class="mt-7 grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+      <div class="mt-6 grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
         <div class="masquerade-glass py-3 px-2">
           <div id="cd-days" class="font-crest text-xl sm:text-3xl text-[#F3E5AB] font-bold">00</div>
           <div class="text-[9px] tracking-[0.22em] text-[#8E96A8] uppercase mt-1">Дней</div>
@@ -348,7 +393,7 @@
       </div>
 
       <!-- Hero Action Buttons -->
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
         <button type="button" onclick="goToPrimaryAction()" class="px-7 py-4 text-xs btn-royal-gold">
           Создать анкету и найти пару
         </button>
@@ -903,13 +948,13 @@
     </section>
 
     <!-- =====================================================================
-         VICTORIAN DRESS CODE, EVENING PROGRAM & OFFICIAL STUDENT DEANS
+         VICTORIAN DRESS CODE, EVENT DESCRIPTION & OFFICIAL STUDENT DEANS
     ====================================================================== -->
     <section class="masquerade-glass filigree-corners p-6 sm:p-10 space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#D4AF37]/20 pb-6">
         <div>
           <div class="text-[10px] tracking-[0.34em] text-[#D4AF37] uppercase">Официальный путеводитель вечера</div>
-          <h2 class="font-editorial text-3xl sm:text-4xl text-white mt-1">Дресс-код, программа и билеты</h2>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-white mt-1">Дресс-код, описание бала и билеты</h2>
         </div>
         <a href="https://2gis.kz/almaty/search/%D0%91%D0%B0%D0%BA%D1%88%D0%B0%D1%81%D0%B0%D1%80%D0%B0%D0%B9%20%D0%A2%D0%B8%D0%BC%D0%B8%D1%80%D1%8F%D0%B7%D0%B5%D0%B2%D0%B0%2042"
           target="_blank" rel="noopener"
@@ -942,21 +987,36 @@
           </div>
         </div>
 
-        <!-- Evening Schedule -->
+        <!-- Event Description (Replaces Schedule) -->
         <div class="p-5 rounded-2xl bg-[#07090E]/90 border border-[#D4AF37]/20 space-y-3.5">
-          <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Тайминг 8 декабря 2026</div>
-          <div class="space-y-3 text-xs">
-            <div class="flex items-start gap-3">
-              <span class="font-crest text-[#F3E5AB] font-bold">17:00</span>
-              <span class="text-[#D6DCE8]">Сбор гостей во дворце «Бақшасарай», красная дорожка и сказочные фотозоны</span>
+          <div class="text-[10px] tracking-[0.24em] text-[#D4AF37] uppercase">Описание мероприятия • Что вас ждёт</div>
+          <p class="text-xs text-[#D6DCE8] leading-relaxed">
+            Погрузитесь в атмосферу мистического зимнего дворца, где каждый момент вечера превращается в новогоднюю сказку:
+          </p>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex items-start gap-2.5">
+              <span class="text-[#D4AF37] mt-0.5">✦</span>
+              <span class="text-[#E8ECF2]"><strong class="text-[#F3E5AB] font-medium">Незабываемые выступления студентов</strong> — яркие творческие номера и живая энергия талантов КазГАСА</span>
             </div>
-            <div class="flex items-start gap-3">
-              <span class="font-crest text-[#F3E5AB] font-bold">18:30</span>
-              <span class="text-[#D6DCE8]">Торжественное открытие бала и Первый зимний вальс</span>
+            <div class="flex items-start gap-2.5">
+              <span class="text-[#D4AF37] mt-0.5">✦</span>
+              <span class="text-[#E8ECF2]"><strong class="text-[#F3E5AB] font-medium">Красивое новогоднее оформление</strong> — сказочные декорации, огни и фотозоны зимней ночи</span>
             </div>
-            <div class="flex items-start gap-3">
-              <span class="font-crest text-[#F3E5AB] font-bold">21:00</span>
-              <span class="text-[#D6DCE8]">Мистическое шоу, музыкальные выступления и коронация «Пары вечера»</span>
+            <div class="flex items-start gap-2.5">
+              <span class="text-[#D4AF37] mt-0.5">✦</span>
+              <span class="text-[#E8ECF2]"><strong class="text-[#F3E5AB] font-medium">Шоу-программа и море игр</strong> — захватывающие интерактивы, сюрпризы и розыгрыши</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-[#D4AF37] mt-0.5">✦</span>
+              <span class="text-[#E8ECF2]"><strong class="text-[#F3E5AB] font-medium">Торжественный зимний вальс</strong> — главный танец вечера в лучших традициях бала</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-[#D4AF37] mt-0.5">✦</span>
+              <span class="text-[#E8ECF2]"><strong class="text-[#F3E5AB] font-medium">Приглашённый тайный гость (артист)</strong> — эксклюзивное выступление секретного хэдлайнера</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-[#D4AF37] mt-0.5">✦</span>
+              <span class="text-[#E8ECF2]"><strong class="text-[#F3E5AB] font-medium">Праздничная дискотека</strong> — громкие хиты и танцы до самого финала ночи</span>
             </div>
           </div>
         </div>
@@ -979,9 +1039,9 @@
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div class="text-[10px] tracking-[0.3em] text-rose-400 uppercase">Оргкомитет Haunted Winter</div>
-          <h2 class="font-editorial text-3xl text-white">Панель модерации участников</h2>
+          <h2 class="font-editorial text-3xl text-white">Панель организаторов и архив фото</h2>
           <p class="text-xs text-[#8E96A8] mt-1">
-            При выдаче предупреждения или блокировки у участника мгновенно всплывает официальное уведомление на экране.
+            Все детские новогодние фотографии автоматически сохраняются в базу в папку <code class="text-[#F3E5AB]">childhood-photos/</code> — их можно сразу скачать ниже в один клик.
           </p>
         </div>
         <div class="flex gap-2">
@@ -994,19 +1054,73 @@
         </div>
       </div>
 
-      <div class="overflow-x-auto">
+      <!-- Organizer Sub-Tabs: Moderation Table vs Childhood Photos Archive -->
+      <div class="flex flex-wrap gap-2 border-b border-[#D4AF37]/20 pb-3">
+        <button type="button" id="admin-subtab-btn-users" onclick="switchAdminSubTab('users')"
+          class="px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/45 transition">
+          Участники и модерация
+        </button>
+        <button type="button" id="admin-subtab-btn-childhood" onclick="switchAdminSubTab('childhood')"
+          class="px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider text-[#8E96A8] border border-white/15 hover:border-[#D4AF37]/40 transition flex items-center gap-2">
+          <span>Архив детских новогодних фото</span>
+          <span id="admin-childhood-count" class="px-2 py-0.5 rounded-full bg-[#7A1626] text-white text-[10px] font-semibold">0</span>
+        </button>
+      </div>
+
+      <!-- Sub-View A: Moderation Table -->
+      <div id="admin-view-users" class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs">
           <thead>
             <tr class="border-b border-[#D4AF37]/25 text-[10px] uppercase tracking-wider text-[#D4AF37]">
               <th class="py-3 px-3">Гость</th>
               <th class="py-3 px-3">Вуз / Школа</th>
               <th class="py-3 px-3">Контакты</th>
+              <th class="py-3 px-3">Детское фото</th>
               <th class="py-3 px-3">Статус и причина</th>
               <th class="py-3 px-3 text-right">Действия модератора</th>
             </tr>
           </thead>
           <tbody id="admin-table-body" class="divide-y divide-white/10"></tbody>
         </table>
+      </div>
+
+      <!-- Sub-View B: Ready-to-Use Childhood New Year Photos Gallery & Instant Download -->
+      <div id="admin-view-childhood" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5" id="childhood-school-filters">
+            <button type="button" data-cschool="ALL" onclick="setChildhoodSchoolFilter('ALL')"
+              class="cschool-pill px-3 py-1.5 rounded-xl text-[10px] uppercase tracking-wider bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]">
+              Все школы
+            </button>
+            <button type="button" data-cschool="ШИ" onclick="setChildhoodSchoolFilter('ШИ')"
+              class="cschool-pill px-3 py-1.5 rounded-xl text-[10px] uppercase tracking-wider text-[#8E96A8] border border-white/15">
+              ШИ
+            </button>
+            <button type="button" data-cschool="ШД" onclick="setChildhoodSchoolFilter('ШД')"
+              class="cschool-pill px-3 py-1.5 rounded-xl text-[10px] uppercase tracking-wider text-[#8E96A8] border border-white/15">
+              ШД
+            </button>
+            <button type="button" data-cschool="ШС" onclick="setChildhoodSchoolFilter('ШС')"
+              class="cschool-pill px-3 py-1.5 rounded-xl text-[10px] uppercase tracking-wider text-[#8E96A8] border border-white/15">
+              ШС
+            </button>
+            <button type="button" data-cschool="ША" onclick="setChildhoodSchoolFilter('ША')"
+              class="cschool-pill px-3 py-1.5 rounded-xl text-[10px] uppercase tracking-wider text-[#8E96A8] border border-white/15">
+              ША
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="downloadAllChildhoodPhotos()" class="px-4 py-2 text-[11px] btn-royal-gold">
+              ⬇ Скачать все фото
+            </button>
+            <button type="button" onclick="exportChildhoodCsv()" class="px-4 py-2 text-[11px] btn-royal-outline">
+              📋 Выгрузить ссылки (CSV)
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-childhood-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
       </div>
     </section>
   </main>
@@ -1304,6 +1418,8 @@
       draftChild: null,
       pendingNoteTarget: null,
       adminUnlocked: false,
+      adminSubTab: 'users',
+      childhoodSchoolFilter: 'ALL',
       modTargetGuestId: null,
       modActionType: null // 'warn' | 'ban'
     };
@@ -1348,6 +1464,22 @@
 
     function copyInviteLink() {
       copyTextSafe(window.location.href, 'Ссылка-приглашение на Haunted Winter скопирована');
+    }
+
+    function sanitizeFilenamePart(str) {
+      const map = {
+        'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'e','ж':'zh','з':'z','и':'i','й':'y',
+        'к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f',
+        'х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya',
+        'ә':'a','ғ':'g','қ':'k','ң':'n','ө':'o','ұ':'u','ү':'u','һ':'h','і':'i'
+      };
+      return String(str || 'guest')
+        .toLowerCase()
+        .split('')
+        .map(ch => map[ch] !== undefined ? map[ch] : ch)
+        .join('')
+        .replace(/[^a-z0-9_-]+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'guest';
     }
 
     // =========================================================================
@@ -1495,13 +1627,13 @@
       updateLiveProfilePreview();
     }
 
-    async function uploadPhotoToSupabaseStorage(dataUrl, prefix) {
+    async function uploadPhotoToSupabaseStorage(dataUrl, pathPrefix) {
       if (!dataUrl) return null;
       if (!dataUrl.startsWith('data:image/')) return dataUrl;
       try {
         const res = await fetch(dataUrl);
         const blob = await res.blob();
-        const fileName = `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.jpg`;
+        const fileName = `${pathPrefix}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.jpg`;
         const { error } = await sb.storage.from('ball-photos').upload(fileName, blob, {
           contentType: 'image/jpeg',
           upsert: true
@@ -1787,9 +1919,19 @@
       btn.textContent = 'Сохранение в базу данных...';
 
       try {
-        const primaryUrl = await uploadPhotoToSupabaseStorage(state.draftPrimary, 'primary');
+        const safeSchool = sanitizeFilenamePart(school);
+        const safeGroup = sanitizeFilenamePart(group);
+        const safeName = sanitizeFilenamePart(name);
+
+        const primaryUrl = await uploadPhotoToSupabaseStorage(
+          state.draftPrimary,
+          `primary/${safeSchool}_${safeGroup}_${safeName}`
+        );
         const childUrl = state.draftChild
-          ? await uploadPhotoToSupabaseStorage(state.draftChild, 'childhood')
+          ? await uploadPhotoToSupabaseStorage(
+              state.draftChild,
+              `childhood-photos/${safeSchool}_${safeGroup}_${safeName}`
+            )
           : null;
 
         let nextStatus = isSleeping ? 'Спящий' : 'Активен';
@@ -2516,7 +2658,7 @@
     }
 
     // =========================================================================
-    // 11. ORGANIZER MODERATION CONSOLE (WITH REASON MODAL & REAL-TIME SYNC)
+    // 11. ORGANIZER MODERATION CONSOLE & CHILDHOOD PHOTOS ARCHIVE
     // =========================================================================
     function openAdminGateModal() {
       const modal = document.getElementById('admin-gate-modal');
@@ -2550,6 +2692,7 @@
       const adminSec = document.getElementById('section-admin');
       adminSec.classList.remove('hidden');
       renderAdminTable();
+      renderChildhoodArchiveGrid();
       adminSec.scrollIntoView({ behavior: 'smooth' });
       showToast('Доступ оргкомитета подтверждён');
     }
@@ -2557,6 +2700,149 @@
     function lockAdminConsole() {
       state.adminUnlocked = false;
       document.getElementById('section-admin').classList.add('hidden');
+    }
+
+    function switchAdminSubTab(tab) {
+      state.adminSubTab = tab;
+      const isUsers = tab === 'users';
+      document.getElementById('admin-view-users').classList.toggle('hidden', !isUsers);
+      document.getElementById('admin-view-childhood').classList.toggle('hidden', isUsers);
+
+      const btnUsers = document.getElementById('admin-subtab-btn-users');
+      const btnChild = document.getElementById('admin-subtab-btn-childhood');
+
+      btnUsers.className = isUsers
+        ? 'px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/45 transition'
+        : 'px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider text-[#8E96A8] border border-white/15 hover:border-[#D4AF37]/40 transition';
+
+      btnChild.className = !isUsers
+        ? 'px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/45 transition flex items-center gap-2'
+        : 'px-4 py-2 rounded-xl text-[11px] uppercase tracking-wider text-[#8E96A8] border border-white/15 hover:border-[#D4AF37]/40 transition flex items-center gap-2';
+
+      if (!isUsers) renderChildhoodArchiveGrid();
+    }
+
+    function setChildhoodSchoolFilter(schoolCode) {
+      state.childhoodSchoolFilter = schoolCode;
+      document.querySelectorAll('.cschool-pill').forEach(btn => {
+        const isAct = btn.dataset.cschool === schoolCode;
+        btn.classList.toggle('bg-[#D4AF37]/20', isAct);
+        btn.classList.toggle('text-[#F3E5AB]', isAct);
+        btn.classList.toggle('border-[#D4AF37]', isAct);
+        btn.classList.toggle('text-[#8E96A8]', !isAct);
+      });
+      renderChildhoodArchiveGrid();
+    }
+
+    async function downloadSingleChildhoodPhoto(guestId) {
+      const guest = state.guests.find(g => g.id === String(guestId));
+      if (!guest || !guest.childhoodPhoto) return;
+      const fileLabel = `${guest.name} - ${guest.school} - ${guest.group}.jpg`.replace(/[\\/:*?"<>|]/g, '_');
+      try {
+        const res = await fetch(guest.childhoodPhoto);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fileLabel;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+        showToast(`Скачано: ${fileLabel}`);
+      } catch (e) {
+        window.open(guest.childhoodPhoto, '_blank');
+      }
+    }
+
+    async function downloadAllChildhoodPhotos() {
+      const list = state.guests.filter(g => g.childhoodPhoto && !isStatusBanned(g.status));
+      if (!list.length) {
+        showToast('Нет загруженных детских фото');
+        return;
+      }
+      showToast(`Начинаем загрузку ${list.length} фото...`);
+      for (let i = 0; i < list.length; i++) {
+        await downloadSingleChildhoodPhoto(list[i].id);
+        await new Promise(r => setTimeout(r, 350));
+      }
+    }
+
+    function exportChildhoodCsv() {
+      const list = state.guests.filter(g => g.childhoodPhoto && !isStatusBanned(g.status));
+      if (!list.length) {
+        showToast('Нет данных для экспорта');
+        return;
+      }
+      const rows = [
+        ['ФИО', 'Учреждение', 'Школа', 'Группа', 'Instagram', 'WhatsApp', 'Ссылка на детское новогоднее фото']
+      ];
+      list.forEach(g => {
+        rows.push([
+          g.name,
+          g.institution === 'kazgasa' ? 'КазГАСА' : 'Другой вуз',
+          g.school,
+          g.group,
+          g.instagram,
+          g.whatsapp,
+          g.childhoodPhoto
+        ]);
+      });
+      const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `haunted_winter_childhood_photos_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2500);
+      showToast('Таблица ссылок CSV скачана');
+    }
+
+    function renderChildhoodArchiveGrid() {
+      const withChild = state.guests.filter(g => g.childhoodPhoto && !isStatusBanned(g.status));
+      const countBadge = document.getElementById('admin-childhood-count');
+      if (countBadge) countBadge.textContent = withChild.length;
+
+      if (!state.adminUnlocked) return;
+      const grid = document.getElementById('admin-childhood-grid');
+      if (!grid) return;
+
+      const filtered = withChild.filter(g => {
+        if (state.childhoodSchoolFilter === 'ALL') return true;
+        return g.institution === 'kazgasa' && g.school === state.childhoodSchoolFilter;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full p-8 rounded-2xl bg-[#07090E] border border-[#D4AF37]/20 text-center text-xs text-[#8E96A8]">
+            Загруженных детских новогодних фотографий по выбранному фильтру пока нет.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(g => `
+        <div class="p-3.5 rounded-2xl bg-[#07090E] border border-[#D4AF37]/25 flex flex-col justify-between space-y-3">
+          <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#0E111A]">
+            <img src="${g.childhoodPhoto}" alt="${g.name}" class="w-full h-full object-cover" />
+            <div class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/75 border border-[#D4AF37]/40 text-[9px] text-[#F3E5AB] uppercase">
+              ${g.institution === 'kazgasa' ? `КазГАСА • ${g.school}` : g.school}
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-editorial text-lg text-white leading-tight">${g.name}</div>
+            <div class="text-[11px] text-[#D4AF37]">${g.group}</div>
+            <div class="text-[10px] text-[#8E96A8]">${g.instagram} • ${g.whatsapp}</div>
+          </div>
+          <button type="button" onclick="downloadSingleChildhoodPhoto('${g.id}')"
+            class="w-full py-2.5 text-[10px] btn-royal-gold">
+            ⬇ Скачать фото
+          </button>
+        </div>
+      `).join('');
     }
 
     function openModActionModal(guestId, actionType) {
@@ -2624,7 +2910,7 @@
 
     async function adminSetGuestStatus(guestId, newStatus) {
       try {
-        const { data, error } = await sb
+        const { error } = await sb
           .from('guests')
           .update({ status: newStatus })
           .eq('id', guestId)
@@ -2632,7 +2918,6 @@
 
         if (error) throw error;
 
-        // Also update local state immediately for snappy UI feedback
         const localGuest = state.guests.find(g => g.id === String(guestId));
         if (localGuest) localGuest.status = newStatus;
 
@@ -2656,12 +2941,13 @@
     }
 
     function renderAdminTable() {
+      renderChildhoodArchiveGrid();
       if (!state.adminUnlocked) return;
       const tbody = document.getElementById('admin-table-body');
       if (!state.guests.length) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="5" class="py-6 text-center text-xs text-[#8E96A8]">Зарегистрированных гостей пока нет</td>
+            <td colspan="6" class="py-6 text-center text-xs text-[#8E96A8]">Зарегистрированных гостей пока нет</td>
           </tr>
         `;
         return;
@@ -2689,6 +2975,15 @@
             </td>
             <td class="py-3 px-3 text-[#D6DCE8]">${g.institution === 'kazgasa' ? 'КазГАСА • ' + g.school : g.school}</td>
             <td class="py-3 px-3 text-[#8E96A8]">${g.whatsapp}<br/>${g.instagram}</td>
+            <td class="py-3 px-3">
+              ${g.childhoodPhoto ? `
+                <button type="button" onclick="downloadSingleChildhoodPhoto('${g.id}')"
+                  class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F3E5AB] text-[10px] hover:bg-[#D4AF37]/25 transition">
+                  <img src="${g.childhoodPhoto}" class="w-6 h-6 rounded object-cover" />
+                  <span>⬇ Скачать</span>
+                </button>
+              ` : `<span class="text-[10px] text-[#5e6678]">Нет фото</span>`}
+            </td>
             <td class="py-3 px-3 max-w-xs">
               <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] leading-snug ${badgeClass}">
                 ${g.status}
